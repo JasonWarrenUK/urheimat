@@ -3,7 +3,7 @@
 	import { SLOTS } from '$lib/sim/slots';
 	import { sameCustom, sameSet, setName } from '$lib/sim/engine';
 	import { activeParts } from '$lib/sim/predicates';
-	import { CULTURE_COLOUR, TERRAIN_LABEL } from '$lib/sim/display';
+	import { TERRAIN_LABEL, peopleColour } from '$lib/sim/display';
 	import type { PeopleView } from '$lib/sim/knowledge';
 
 	// One people as the player's band believes it to be (4SD.13): the name last heard, how it was
@@ -36,7 +36,7 @@
 
 <div class="kin" class:dead={w === null}>
 	<div class="head">
-		<b><span style:color={CULTURE_COLOUR[people.colour % CULTURE_COLOUR.length]}>●</span> the {people.name}</b>
+		<b><span style:color={peopleColour(people.record)}>●</span> the {people.name}</b>
 		<span class="small muted">{w === null ? 'last seen on the ' : ''}{TERRAIN_LABEL[terrain]}, {rel}</span>
 	</div>
 	<div class="small faint">

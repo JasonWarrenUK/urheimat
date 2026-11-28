@@ -38,6 +38,11 @@ export const MAX_STRAND = 10;
 
 // ---------- knowledge and standing (4SD.13, 6SL.20) ----------
 
+// A band sees another in full, and files a sighting, only at contact 0.5 or above: distance 2 on
+// open land, or adjacent with a mountain between. Nearer than that a band keeps truthful knowledge;
+// farther, it is still a neighbour (its customs pull, storylets see it) but its picture stays as last
+// seen. Partial sightings below this are a later task.
+export const SIGHT_CONTACT = 0.5;
 // TUNING (assumption): a people giving a name a band knows is that people, whatever its customs;
 // resemblance (bandSimilarity, 0 to 1) judges only a people giving an unknown name (2v). At CLOSE or
 // above it is taken for a known people under a new name, at PARTIAL or above for their kin, and

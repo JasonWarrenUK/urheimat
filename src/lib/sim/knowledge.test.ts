@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/engine';
 import type { Culture, CultureTraits, GameState } from '$lib/types';
 import { numbersTier } from './condition';
-import { begin, defaultStep, endEra, newGame, startTiles } from './engine';
+import { begin, contact, defaultStep, endEra, newGame, startTiles } from './engine';
 import { LIKENESS_MIDPOINT, LIKENESS_REGARD, NUMBERS_TIERS, PARENT_REGARD, RECOGNISE_CLOSE, RECOGNISE_PARTIAL, SIZE_REGARD } from './figures';
-import { addDeed, inheritKnowledge, knownPeoples, lastSeen, latest, meet, recordOf, regard, reunion, standingOf, witnessSplit } from './knowledge';
+import { addDeed, inheritKnowledge, knownPeoples, lastSeen, latest, meet, recordOf, regard, reunion, sightAll, standingOf, witnessSplit } from './knowledge';
 import { deserialiseState, serialiseState, SCHEMA_VERSION } from './serialise';
 import { bandSimilarity } from './similarity';
 import { SLOTS } from './slots';
@@ -127,6 +127,30 @@ describe('recognition: name first, customs second', () => {
 		meet(st, a, [b]);
 		expect(r.sightings).toHaveLength(2);
 		expect(lastSeen(st, a, b.id).step).toBe(5);
+	});
+});
+
+describe('seeing', () => {
+	it('sees a band in full only at contact 0.5 or above; farther, its picture stays as last seen', () => {
+		const st = fresh(),
+			a = player(st),
+			b = st.cultures[1];
+		// Clear the map around both so no mountain or coast changes the contact.
+		st.map.tiles = st.map.tiles.map((row) => row.map(() => 'steppe'));
+		st.cultures.forEach((c) => (c.x = c.y = 0));
+		a.x = 1;
+		a.y = 1;
+		b.x = 4;
+		b.y = 1;
+		expect(contact(st, a, b)).toBe(0.2);
+		const r = recordOf(a, b.id)!;
+		st.era = 2;
+		sightAll(st);
+		expect(latest(r).to).toBe(0);
+		b.x = 3;
+		expect(contact(st, a, b)).toBe(0.5);
+		sightAll(st);
+		expect(latest(r).to).toBe(2);
 	});
 });
 

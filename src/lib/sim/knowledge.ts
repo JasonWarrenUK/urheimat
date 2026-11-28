@@ -7,6 +7,7 @@ import {
 	PARENT_REGARD,
 	RECOGNISE_CLOSE,
 	RECOGNISE_PARTIAL,
+	SIGHT_CONTACT,
 	SIZE_REGARD
 } from './figures';
 import { bandSimilarity } from './similarity';
@@ -151,11 +152,11 @@ export function meet(st: GameState, x: Culture, ys: Culture[]): Map<number, Peop
 	return filed;
 }
 
-// Every living band sees every band it is in contact with at all (contact above 0).
+// Every living band sees every band it is in close enough contact with to see it in full.
 export function sightAll(st: GameState): void {
 	const live = st.cultures.filter((c) => c.alive);
 	live.forEach((x) => {
-		const ys = live.filter((y) => y !== x && contact(st, x, y) > 0);
+		const ys = live.filter((y) => y !== x && contact(st, x, y) >= SIGHT_CONTACT);
 		if (ys.length) meet(st, x, ys);
 	});
 }
@@ -179,12 +180,12 @@ export function inheritKnowledge(st: GameState, parent: Culture, d: Culture): vo
 	newRecord(parent.knowledge, sightingOf(st, d), null);
 }
 
-// A split seen happen is known (4SD.13): every other band in contact with the parent as it splits
+// A split seen happen is known (4SD.13): every other band that sees the parent as it splits
 // takes a record of the daughter, as kin of the record it holds of the parent. A split no one sees
 // is learnt only by meeting the daughter, and resemblance may take it for its parent's people.
 export function witnessSplit(st: GameState, parent: Culture, d: Culture): void {
 	st.cultures.forEach((w) => {
-		if (w === parent || w === d || !w.alive || contact(st, w, parent) <= 0) return;
+		if (w === parent || w === d || !w.alive || contact(st, w, parent) < SIGHT_CONTACT) return;
 		const known = recordOf(w, parent.id);
 		newRecord(w.knowledge, sightingOf(st, d), known ? known.id : null);
 	});
@@ -261,6 +262,7 @@ export function reunion(st: GameState, x: Culture, bandId: number, apart: number
 // older names, how it was filed, where and when it was last seen, and its customs as seen then.
 // Built from the record alone, so a mistaken identity shows as the band believes it. `contact` is
 // how near it stands now when it was seen as the last step ended, and null when it is out of sight.
+// The kin cards and the map colour a people by its record id, never by the band behind it.
 export interface PeopleView {
 	record: number;
 	name: string;
@@ -272,7 +274,6 @@ export interface PeopleView {
 	y: number;
 	contact: number | null;
 	traits: CultureTraits;
-	colour: number; // the band last seen under this record, for matching the card to the map's mark
 }
 
 export function peopleView(st: GameState, x: Culture, r: PeopleRecord): PeopleView {
@@ -290,8 +291,7 @@ export function peopleView(st: GameState, x: Culture, r: PeopleRecord): PeopleVi
 		x: s.x,
 		y: s.y,
 		contact: seenNow ? contact(st, x, st.cultures[s.band]) : null,
-		traits: s.traits,
-		colour: s.band
+		traits: s.traits
 	};
 }
 

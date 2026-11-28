@@ -35,6 +35,11 @@ export const CULTURE_COLOUR = [
 	'#8fbf6f'
 ];
 
+// The player's own band takes the first colour; every people it knows of takes one of the rest by
+// its record id (4SD.13), so a colour names a belief and never the band behind it.
+export const OWN_COLOUR = CULTURE_COLOUR[0];
+export const peopleColour = (record: number): string => CULTURE_COLOUR[1 + (record % (CULTURE_COLOUR.length - 1))];
+
 // Canvas fill/stroke colours that can't read CSS custom properties directly.
 // Resolved from the live theme tokens at draw time so both variants track the toggle.
 export function themeCanvasColours(): { ink: string; accent: string } {
