@@ -90,6 +90,8 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: The engine lives in ../the-tongue (src/lib/engine/): sound change runs on a lexicon of phone-id arrays (phonology.ts driftRule, applyRuleToWord), and phonology pulls in syllable, syntax, lexicon, rng and types, about 1,600 lines. the-tongue is a SvelteKit app, not a package. How it is shared was left open on 2026-11-28 and is decided here. Urheimat's genName makes plain syllable strings, so names need a phone-id form.
 - [ ] **4SD.22**: Band names drift by sound change: a band's self-name shifts over the steps, so a people met again after long apart may give a name the band no longer knows. Recognition then falls back to resemblance, and the 2s and 2w mistaken identities happen in play _(blocked: depends on 4SD.21, 4SD.13)_
   - Note: 4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).
+- [ ] **4SD.23**: Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone _(blocked: depends on 4SD.13)_
+  - Note: 4SD.13 sees a band in full at contact 0.5 or above (SIGHT_CONTACT) and not at all below it, so a neighbour at 0.2 keeps its last full picture. This task gives the nearer half of that range a partial picture, which changes how recognition compares sightings. Decided on the 4SD.13 branch (docs/spikes/4SD.13-dated-knowledge-log.md).
 
 ---
 
@@ -210,6 +212,7 @@ graph LR
 		6SL.1["6SL.1: World step and leaders: a fixed 25-year…"]
 		4SD.13["4SD.13: Dated knowledge between every pair of… ▸"]
 		4SD.22["4SD.22: Band names drift by sound change: a ban…"]
+		4SD.23["4SD.23: Partial sightings: below contact 0.5 a…"]
 		6SL.2["6SL.2: Remove the order menu and the action bud…"]
 		6SL.5["6SL.5: Prerequisite structure and storylet engi…"]
 		6SL.9["6SL.9: Band memory: what the people remember of…"]
@@ -305,10 +308,12 @@ graph LR
 	6SL.1 --> 6SL.15
 	6SL.1 --> 6SL.17
 	4SD.13 --> 4SD.22
+	4SD.13 --> 4SD.23
 	4SD.13 --> 5RC.1
 	4SD.22 --> M4
 	4SD.22 --> 5RC.1
 	4SD.22 --> 5RC.7
+	4SD.23 --> M4
 	6SL.2 --> 6SL.5
 	6SL.2 --> 6SL.14
 	6SL.2 --> 6SL.3
@@ -403,7 +408,7 @@ graph LR
 	7SC.1 --> M7
 	class 3PL.3,4SD.10,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.4,6SL.8,6SL.9 todo
 	class 4SD.13,6SL.20 inProgress
-	class 2DS.2,3PL.4,4SD.11,4SD.12,4SD.20,4SD.22,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.7 blocked
+	class 2DS.2,3PL.4,4SD.11,4SD.12,4SD.20,4SD.22,4SD.23,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.7 blocked
 	class 7SC.1 deferred
 	class 1FN.1,1FN.2,2DS.1,2DS.3,3PL.1,3PL.2,3PL.5,4SD.15,4SD.16,4SD.2,4SD.4,6SL.1,6SL.12,6SL.2,6SL.3,6SL.5,6SL.6 done
 	class tier0 tierUnderway

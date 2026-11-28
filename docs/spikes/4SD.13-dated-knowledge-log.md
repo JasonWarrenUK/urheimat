@@ -10,7 +10,7 @@ Decisions made with Jason on 2026-11-28 while building dated knowledge between e
 
 ## Sightings
 
-- Every band sees every band it is in contact with at all (contact above 0, so within three tiles this step) and files what it sees as each step ends. Chosen over the old rule of contact at 0.5 or above, which only the player used.
+- Every band sees in full every band at contact 0.5 or above (distance 2 on open land, or adjacent across a mountain) and files what it sees as each step ends. Nearer than that a band keeps truthful knowledge. Farther, a band is still a neighbour (its customs pull, storylets see it) but its picture stays as last seen. Any contact at all was tried first and dropped: a band three tiles off learnt all seventeen customs every step, so belief always equalled truth for every neighbour. Partial sightings below 0.5 are a later task.
 - The same picture seen on the next step stretches the last sighting. A changed picture, or a meeting after time apart, is a new dated sighting.
 - Sightings run after every band's food and ladders and before snapshots and deaths. A band's outcome no longer depends on its place in the list; a band dying this step is seen in its final step; a snapshot's standing reads this step's sightings.
 
@@ -19,7 +19,7 @@ Decisions made with Jason on 2026-11-28 while building dated knowledge between e
 - Name first, customs second. A people giving a name the band knows is that people, whatever its customs. A people giving an unknown name is judged by resemblance (bandSimilarity): close is a known people under a new name, partial is a new record of their kin, poor is a new record of strangers. Chosen over adding name and customs into one score.
 - A record recognised by name this step cannot also be claimed by resemblance: two peoples standing side by side are visibly not one.
 - Inside the resemblance pass, matching is one to one, strongest match first. Two peoples with unknown names that both resemble the Cor record cannot both be filed as the Cor in the same step; the weaker falls to its next close record, or to a new record.
-- A split seen while in contact with the parent is known: every band in contact with the parent as it splits takes a record of the daughter, as kin of its record of the parent. A daughter of a split nobody saw is learnt only by meeting it. If only the daughter comes into contact, it can be taken for its parent's people under a new name. This is the mistaken identity that happens before names drift: about 29 runs in 100 on the passive baseline.
+- A split seen is known: every band that sees the parent (contact 0.5 or above) as it splits takes a record of the daughter, as kin of its record of the parent. A daughter of a split nobody saw is learnt only by meeting it. If only the daughter comes into contact, it can be taken for its parent's people under a new name. This is the mistaken identity that happens before names drift: about 42 runs in 100 on 100 passive seeded runs.
 - Names never change yet (genName sets one at birth), so splits nobody saw are the only source of mistaken identity. Name drift by sound change is 4SD.21 (bring in the-tongue's engine) and 4SD.22 (names drift).
 
 ## Correction
@@ -43,8 +43,9 @@ Decisions made with Jason on 2026-11-28 while building dated knowledge between e
 ## Readers
 
 - The kin cards follow the player's band's beliefs: one card per record, with the name last heard, older names, kin of whom, the customs as last seen and where. A mistaken identity shows as the band believes it. Chosen over cards for the real bands, which gave the player the truth their band does not know. The trait rows count kin from the same records.
-- `stale` holds on the step a recognised neighbour is met again after more than so many steps apart, or a people is first met and filed as kin of a people last seen longer ago than that. `strangers-who-were-kin` fires in about 11 runs in 100. On main it fired in 91, because the player's picture of any band at contact below 0.5 never moved on from the ancestral customs.
-- A storylet's `known` reads the player's last sighting of a neighbour. Every neighbour is seen every step, so for a band in contact belief now equals truth, and `kin-keep-the-old-way` can no longer play the gap between them. Open: a distant sighting could refresh only part of the picture, `known` could read records of peoples out of contact, or the gap could wait for writing and tales (4SD.12, 5RC.1).
+- `stale` holds on the step a recognised neighbour is met again after more than so many steps apart, or a people is first met and filed as kin of a people last seen longer ago than that. `strangers-who-were-kin` fires in about 32 runs in 100. On main it fired in 91, because the player's picture of a band never seen from 0.5 or closer stayed at the ancestral customs from step 0.
+- A storylet's `known` reads the player's last sighting of a neighbour. With sightings at 0.5 and above, a neighbour at 0.2 can be believed to keep what it gave up: `kin-keep-the-old-way` fires in about 40 runs in 100 (36 on main).
+- The map follows the player's band's knowledge: each people it knows of is drawn where it was last seen, by its record's colour and its last-heard initial, faded when out of sight. Chosen over the map as truth, which drew every living band at any range and gave mistaken identities away. A colour names a record, never the band behind it.
 
 ## Schema
 

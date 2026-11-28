@@ -346,7 +346,8 @@
 						"notes": "The current values hard-code two genders. The change reaches the labour tags that pull descent and residence (PULLS in slots.ts), the cross-custom constraint on sex nouns (6SL.5), how gender is assigned (4SD.10) and the unrecognised condition. Replaces and deletes the interim labour rule in 6SL.6's food model. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
 						"softDependsOn": [
 							"4SD.10"
-						]
+						],
+						"assignee": "Jason"
 					},
 					{
 						"id": "4SD.19",
@@ -359,7 +360,8 @@
 						"softDependsOn": [
 							"6SL.10",
 							"6SL.11"
-						]
+						],
+						"assignee": "Jason"
 					},
 					{
 						"id": "4SD.20",
@@ -393,6 +395,16 @@
 							"4SD.13"
 						],
 						"notes": "4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).",
+						"assignee": "Jason"
+					},
+					{
+						"id": "4SD.23",
+						"description": "Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone",
+						"status": "blocked",
+						"dependsOn": [
+							"4SD.13"
+						],
+						"notes": "4SD.13 sees a band in full at contact 0.5 or above (SIGHT_CONTACT) and not at all below it, so a neighbour at 0.2 keeps its last full picture. This task gives the nearer half of that range a partial picture, which changes how recognition compares sightings. Decided on the 4SD.13 branch (docs/spikes/4SD.13-dated-knowledge-log.md).",
 						"assignee": "Jason"
 					}
 				]
