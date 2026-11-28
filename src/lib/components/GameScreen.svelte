@@ -22,7 +22,7 @@
 	const leader = $derived(leaderOf(player));
 	const year = $derived(yearOf(gameState.era));
 	const ordinal = $derived(['th', 'st', 'nd', 'rd'][leader.generation % 10 < 4 && Math.floor(leader.generation / 10) !== 1 ? leader.generation % 10 : 0]);
-	const aliveCount = $derived(gameState.cultures.filter((c) => c.alive).length);
+
 	// The peoples the player's band knows of, as it believes them to be (4SD.13).
 	const kinList = $derived(knownPeoples(gameState, player));
 
@@ -91,8 +91,8 @@
 		{/each}
 	</div>
 	<div>
-		<b>{aliveCount}</b>
-		<span>peoples alive</span>
+		<b>{kinList.length}</b>
+		<span>peoples known</span>
 	</div>
 </div>
 
