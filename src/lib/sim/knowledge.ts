@@ -171,11 +171,24 @@ export function seedScattering(st: GameState): void {
 	});
 }
 
+// A field-by-field copy: the game state lives in a Svelte $state proxy in the browser, which
+// structuredClone refuses. The refilings stay with the parent; they are its own history.
+const copyKnowledge = (k: Knowledge): Knowledge => ({
+	next: k.next,
+	refiled: [],
+	records: k.records.map((r) => ({
+		id: r.id,
+		kinOf: r.kinOf,
+		parent: false, // the parent's parent is not the daughter's; its own parent record is added after
+		deeds: r.deeds.map((d) => ({ ...d })),
+		sightings: r.sightings.map((s) => ({ ...s, traits: copyTraits(s.traits), absent: s.absent.slice() }))
+	}))
+});
+
 // A daughter carries what its parent knows, and a record of the parent itself; the parent takes a
 // record of the daughter. Neither has to recognise the other by resemblance at the next meeting.
 export function inheritKnowledge(st: GameState, parent: Culture, d: Culture): void {
-	d.knowledge = structuredClone(parent.knowledge);
-	d.knowledge.refiled = [];
+	d.knowledge = copyKnowledge(parent.knowledge);
 	newRecord(d.knowledge, sightingOf(st, parent), null, true);
 	newRecord(parent.knowledge, sightingOf(st, d), null);
 }

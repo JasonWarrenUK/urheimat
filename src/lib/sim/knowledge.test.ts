@@ -262,6 +262,21 @@ describe('splitting', () => {
 	});
 });
 
+describe('splitting in the browser', () => {
+	// The game state lives in a Svelte $state proxy, which structuredClone refuses.
+	it('copies a parent\'s knowledge held behind a proxy, and never inherits the parent\'s own parent', () => {
+		const st = fresh(),
+			p = st.cultures[1],
+			d = st.cultures[2],
+			grand = st.cultures[3];
+		recordOf(p, grand.id)!.parent = true;
+		p.knowledge = new Proxy(p.knowledge, {});
+		expect(() => inheritKnowledge(st, p, d)).not.toThrow();
+		expect(d.knowledge.records.filter((r) => r.parent).map((r) => latest(r).band)).toEqual([p.id]);
+		expect(recordOf(d, grand.id)!.parent).toBe(false);
+	});
+});
+
 describe('regard and standing (6SL.20)', () => {
 	it('derives regard from deeds, size beside the regarder, parentage and likeness', () => {
 		const st = fresh(),
