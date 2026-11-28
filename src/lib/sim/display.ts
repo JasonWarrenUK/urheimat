@@ -42,11 +42,23 @@ export const peopleColour = (record: number): string => CULTURE_COLOUR[1 + (reco
 
 // Canvas fill/stroke colours that can't read CSS custom properties directly.
 // Resolved from the live theme tokens at draw time so both variants track the toggle.
-export function themeCanvasColours(): { ink: string; accent: string } {
-	if (typeof window === 'undefined') return { ink: '#e0ede7', accent: '#62c2a0' };
+export interface CanvasColours {
+	ink: string;
+	accent: string;
+	markerInk: string;
+	markerEdge: string;
+	markerOwn: string;
+}
+const CANVAS_FALLBACK: CanvasColours = { ink: '#e0ede7', accent: '#62c2a0', markerInk: '#1a140e', markerEdge: 'rgba(0, 0, 0, 0.6)', markerOwn: '#ffffff' };
+export function themeCanvasColours(): CanvasColours {
+	if (typeof window === 'undefined') return CANVAS_FALLBACK;
 	const styles = getComputedStyle(document.documentElement);
+	const read = (name: string, fallback: string): string => styles.getPropertyValue(name).trim() || fallback;
 	return {
-		ink: styles.getPropertyValue('--ink').trim() || '#e0ede7',
-		accent: styles.getPropertyValue('--accent').trim() || '#62c2a0'
+		ink: read('--ink', CANVAS_FALLBACK.ink),
+		accent: read('--accent', CANVAS_FALLBACK.accent),
+		markerInk: read('--marker-ink', CANVAS_FALLBACK.markerInk),
+		markerEdge: read('--marker-edge', CANVAS_FALLBACK.markerEdge),
+		markerOwn: read('--marker-own', CANVAS_FALLBACK.markerOwn)
 	};
 }

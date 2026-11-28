@@ -23,6 +23,10 @@
 	--radius-lg: 10px;
 	--shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
 	--space: 8px;
+	/* Map markers sit on the pale people colours in both themes, so they keep one value. */
+	--marker-ink: #1a140e;
+	--marker-edge: rgba(0, 0, 0, 0.6);
+	--marker-own: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {

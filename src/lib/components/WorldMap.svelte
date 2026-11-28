@@ -83,11 +83,11 @@
 			g.arc(px, py, rr, 0, 7);
 			g.fillStyle = colour;
 			g.fill();
-			g.strokeStyle = own ? '#fff' : 'rgba(0,0,0,.6)';
+			g.strokeStyle = own ? theme.markerOwn : theme.markerEdge;
 			g.lineWidth = own ? 3 : 1;
 			g.stroke();
 			g.lineWidth = 1;
-			g.fillStyle = '#1a140e';
+			g.fillStyle = theme.markerInk;
 			g.font = `bold ${Math.round(ts * 0.34)}px serif`;
 			g.fillText(initial, px, py + 1);
 			g.globalAlpha = 1;
