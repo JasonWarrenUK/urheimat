@@ -65,7 +65,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: Decides whether sanctifying exists and how it costs; the spike log holds a think-through of its impact under a loop with no random drift. Revival draws on the spirit's complete memory against the band's fading one. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 4f, 1g).
 - [ ] **4SD.9**: Inter-culture relations: raids, conquest and absorption, and peaceful relations (trade, alliance, marriage), some player-started _(blocked: depends on 4SD.11, 6SL.19)_
   - Note: Possible actions are defined by both parties' custom and development, and evolve with them. Absorption ends the player's run when the lineage no longer holds authority; the rule for which band absorbs which must be transparent, and an equal merger needs a ruling. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2t, 4j, 4l). From 6SL.6: real trade replaces the gift and beg stand-ins in 6SL.21's surplus storylets, and absorption becomes the outcome of 6SL.19's small-and-shunned route, which ends in extinction until it exists.
-- [ ] **4SD.10**: Expand the corpus: more customs, more parts per custom, more values per part _(depends on 2DS.1, 4SD.16)_
+- [ ] **4SD.10**: Expand the corpus: more customs, more parts per custom, more values per part _(blocked: depends on 2DS.1, 4SD.16, 6SL.22)_
   - Note: Content work. Depends on the tagging task because new values are written with their ids, tags, readings, material and affinities as they are added; the funeral pilot set the shape (atomic parts, stages, rule-values). From 4SD.16: how gender is assigned (birth, rite, choice); the hero's passage as a reading family; a grain kind for substance so a harvest feast can shadow it. From 6SL.6: dividing livelihood labour by the kinds a band recognises is 4SD.18's, which assumes recognised kinds as the vocabulary gender assignment settles.
 - [ ] **4SD.11**: Territory as a gated custom: every band starts as a wandering point and keeps a seat; settling, expanding and abandoning land _(blocked: depends on 6SL.5, 4SD.20)_
   - Note: A band's seat is the tile it holds. Food now comes from the tiles its range works (6SL.6: itinerant sources afresh each step, fields held, tiles a shared commons), so spike decision 3k's single seat no longer holds for food; claims, ownership and crowding between bands are decided here, after 4SD.20's design spike on how bands share tiles. Settle and expand can be player-started; abandoning land arises from situations (environment, raids by non-settled bands). Move costs by settledness are tuned here. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 3k, 3v, 4h, 4j). From the 4SD.4 pilot: custom-level absence (a band without a given custom) shares this gated mechanism. From 6SL.3: settledness as a pull on custom, read from band history, is defined here. From 6SL.6: the food buffer's cap depends on lifestyle, since a granary implies a settled band; 6SL.6 stands in a counter of steps spent on the current seat (a move resets it), so replace that counter with the real settledness custom here and revisit the cap curve.
@@ -163,6 +163,8 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: Stored per band as each other band's regard, read from its dated knowledge (2k, 2s); the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
 - [ ] **6SL.21**: Surplus storylets: a surplus building, drawing on the buffer, the buffer nearly spent and the cap reached, with rationing acting on health and morale _(blocked: depends on 6SL.6, 6SL.20)_
   - Note: Storylets reading 6SL.6's buffer against its cap and against numbers. Rationing costs health and saves stores; a feast lifts morale and spends them. Gift and beg answers act on a named neighbour in contact (the band's buffer, standing and the neighbour's own buffer) as stand-ins until 4SD.9 gives real trade. Loss of the buffer (stores rot, raids, a sick herd) is a sudden event for a later task. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
+- [ ] **6SL.22**: Chronicle in natural prose: a custom change reads as what the people now do ("Our people now lay the dead to rest in a boat"), never as "custom (part) changes: X becomes Y" _(blocked: depends on 6SL.14)_
+  - Note: The lines come from pressures.ts ("Among the X, custom (part) changes: before becomes after, cause"). Treatment of the dead has three stages that share part names, so today's lines repeat word for word ("vessel" three times in one year): the prose names the stage or folds the stages into one sentence. Two voices: the player's band as "our people", another band as "the Nake now...", told only when seen (seenByPlayer, 4SD.13). Waits on 6SL.14, which sets the game's voice. 4SD.10 waits on this so new values are written with their phrasing.
 
 ---
 
@@ -204,8 +206,6 @@ graph LR
 		4SD.6["4SD.6: Second founding stock: seed two unrelate…"]
 		4SD.7["4SD.7: Substrate inheritance: dying and displac…"]
 		4SD.16["4SD.16: Tag the corpus: readings, meaning tags,…"]
-		4SD.10["4SD.10: Expand the corpus: more customs, more p…"]
-		4SD.14["4SD.14: Tag material traces value by value acro…"]
 		4SD.17["4SD.17: Band-held belief: a band holds one read…"]
 		4SD.21["4SD.21: Bring the-tongue's sound-change engine…"]
 		5RC.5["5RC.5: Notebook shell: two books (the scholars'…"]
@@ -220,6 +220,9 @@ graph LR
 		6SL.12["6SL.12: Storylet corpus, first batch: pressure-…"]
 		6SL.14["6SL.14: Intro and framing rewrite: no scholars,…"]
 		6SL.16["6SL.16: Family opinion as a storylet trigger"]
+		6SL.22["6SL.22: Chronicle in natural prose: a custom ch…"]
+		4SD.10["4SD.10: Expand the corpus: more customs, more p…"]
+		4SD.14["4SD.14: Tag material traces value by value acro…"]
 		M2["M2: Design spikes"]:::mile
 		M3["M3: Persistence"]:::mile
 		M4["M4: Simulation depth"]:::mile
@@ -271,10 +274,10 @@ graph LR
 	2DS.1 --> 2DS.3
 	2DS.1 --> 4SD.4
 	2DS.1 --> 4SD.6
-	2DS.1 --> 4SD.10
-	2DS.1 --> 4SD.14
 	2DS.1 --> 6SL.1
 	2DS.1 --> 6SL.2
+	2DS.1 --> 4SD.10
+	2DS.1 --> 4SD.14
 	2DS.1 --> 2DS.2
 	2DS.3 --> 5RC.5
 	2DS.3 --> M2
@@ -289,14 +292,9 @@ graph LR
 	4SD.6 --> 4SD.7
 	4SD.6 --> 5RC.4
 	4SD.7 --> M4
-	4SD.16 --> 4SD.10
 	4SD.16 --> 4SD.17
+	4SD.16 --> 4SD.10
 	4SD.16 --> 6SL.17
-	4SD.10 -.-> 4SD.14
-	4SD.10 --> M4
-	4SD.10 -.-> 4SD.18
-	4SD.14 --> M4
-	4SD.14 --> 5RC.1
 	4SD.17 --> M4
 	4SD.21 --> 4SD.22
 	5RC.5 --> 3PL.4
@@ -326,8 +324,15 @@ graph LR
 	4SD.8 --> M4
 	6SL.12 --> 6SL.16
 	6SL.12 --> 6SL.18
-	6SL.14 --> M6
+	6SL.14 --> 6SL.22
 	6SL.16 --> M6
+	6SL.22 --> 4SD.10
+	6SL.22 --> M6
+	4SD.10 -.-> 4SD.14
+	4SD.10 --> M4
+	4SD.10 -.-> 4SD.18
+	4SD.14 --> M4
+	4SD.14 --> 5RC.1
 	M2 --> 7SC.1
 	M3 --> 7SC.1
 	M4 --> 7SC.1
@@ -406,9 +411,9 @@ graph LR
 	6SL.20 --> 6SL.21
 	6SL.21 --> M6
 	7SC.1 --> M7
-	class 3PL.3,4SD.10,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.4,6SL.8,6SL.9 todo
+	class 3PL.3,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.4,6SL.8,6SL.9 todo
 	class 4SD.13,6SL.20 inProgress
-	class 2DS.2,3PL.4,4SD.11,4SD.12,4SD.20,4SD.22,4SD.23,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.7 blocked
+	class 2DS.2,3PL.4,4SD.10,4SD.11,4SD.12,4SD.20,4SD.22,4SD.23,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.22,6SL.7 blocked
 	class 7SC.1 deferred
 	class 1FN.1,1FN.2,2DS.1,2DS.3,3PL.1,3PL.2,3PL.5,4SD.15,4SD.16,4SD.2,4SD.4,6SL.1,6SL.12,6SL.2,6SL.3,6SL.5,6SL.6 done
 	class tier0 tierUnderway
