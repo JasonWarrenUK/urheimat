@@ -17,7 +17,7 @@
 
 	const w = $derived(people.contact);
 	const rel = $derived(
-		w === null ? `not seen since era ${people.step}` : w >= 1 ? 'close neighbours' : w >= 0.5 ? 'in touch' : w > 0 ? 'distant' : 'out of touch'
+		w === null ? '' : w >= 1 ? 'close neighbours' : w >= 0.5 ? 'in touch' : w > 0 ? 'distant' : 'out of touch'
 	);
 	const terrain = $derived(gameState.map.tiles[people.y][people.x]);
 	const diffs = $derived(
@@ -37,12 +37,12 @@
 <div class="kin" class:dead={w === null}>
 	<div class="head">
 		<b><span style:color={peopleColour(people.record)}>●</span> the {people.name}</b>
-		<span class="small muted">{w === null ? 'last seen on the ' : ''}{TERRAIN_LABEL[terrain]}, {rel}</span>
+		<span class="small muted">{w === null ? `last seen on the ${TERRAIN_LABEL[terrain]} in era ${people.step}` : `${TERRAIN_LABEL[terrain]}, ${rel}`}</span>
 	</div>
 	<div class="small faint">
 		{#if people.parent}the people you came from; {:else if people.kinOf}kin of the {people.kinOf}; {/if}
 		{#if people.formerNames.length}once called the {people.formerNames.join(', the ')}; {/if}
-		as last known (era {people.step}), keeps {keptParts} of {ancestralParts.length} ancestral parts
+		keeps {keptParts} of {ancestralParts.length} ancestral parts, as last seen
 	</div>
 	<div class="diff">
 		{#if diffs.length}
