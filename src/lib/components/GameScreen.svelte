@@ -9,6 +9,7 @@
 	import TerrainLegend from './TerrainLegend.svelte';
 	import TraitRow from './TraitRow.svelte';
 	import KinCard from './KinCard.svelte';
+	import { knownPeoples } from '$lib/sim/knowledge';
 
 	interface Props {
 		gameState: GameState;
@@ -22,7 +23,8 @@
 	const year = $derived(yearOf(gameState.era));
 	const ordinal = $derived(['th', 'st', 'nd', 'rd'][leader.generation % 10 < 4 && Math.floor(leader.generation / 10) !== 1 ? leader.generation % 10 : 0]);
 	const aliveCount = $derived(gameState.cultures.filter((c) => c.alive).length);
-	const kinList = $derived(gameState.cultures.filter((c) => !c.isPlayer));
+	// The peoples the player's band knows of, as it believes them to be (4SD.13).
+	const kinList = $derived(knownPeoples(gameState, player));
 
 	const moveTiles = $derived.by(() => {
 		if (!game.choosingMove) return [];
@@ -110,8 +112,8 @@
 		{/each}
 	{:else if game.tab === 'kin'}
 		<p class="small muted">You know what a people keeps only while you are in contact with them. Out of touch, your knowledge goes stale.</p>
-		{#each kinList as k (k.id)}
-			<KinCard {gameState} {player} kin={k} />
+		{#each kinList as people (people.record)}
+			<KinCard {gameState} {people} />
 		{/each}
 	{:else}
 		<div class="log">

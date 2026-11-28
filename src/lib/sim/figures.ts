@@ -36,6 +36,25 @@ export const START_HEALTH = 7;
 export const START_MORALE = 7;
 export const MAX_STRAND = 10;
 
+// ---------- knowledge and standing (4SD.13, 6SL.20) ----------
+
+// TUNING (assumption): a people giving a name a band knows is that people, whatever its customs;
+// resemblance (bandSimilarity, 0 to 1) judges only a people giving an unknown name (2v). At CLOSE or
+// above it is taken for a known people under a new name, at PARTIAL or above for their kin, and
+// below that for strangers. A band that changes one custom of seventeen outright still reads as
+// itself; one that has turned over a third of its customs reads as kin.
+export const RECOGNISE_CLOSE = 0.85;
+export const RECOGNISE_PARTIAL = 0.6;
+// TUNING (assumption): the passive parts of one band's regard for another, derived on read and added
+// to the deeds (6SL.20). Each size tier the other stands above the regarder adds SIZE_REGARD; the
+// band one split from is regarded PARENT_REGARD higher; likeness adds LIKENESS_REGARD for each unit
+// of bandSimilarity above LIKENESS_MIDPOINT (and takes it away below). Deeds from storylets are
+// whole numbers of about this size, so one answer weighs about as much as a tier of size.
+export const SIZE_REGARD = 1;
+export const PARENT_REGARD = 2;
+export const LIKENESS_REGARD = 4;
+export const LIKENESS_MIDPOINT = 0.5;
+
 // ---------- food: sources ----------
 
 export interface SourceFigures {

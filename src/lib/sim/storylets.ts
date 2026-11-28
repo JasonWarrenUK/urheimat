@@ -3,6 +3,7 @@ import { liveTier, readStrand, trendOf, writeStrand } from './condition';
 import { ageOf, leaderOf, successor, yearOf } from './family';
 import { contact } from './engine';
 import { emit } from './history';
+import { addDeed, lastSeen, reunion } from './knowledge';
 import { moveRoute } from './ladder';
 import { change, resolve } from './pressures';
 import { SLOTS } from './slots';
@@ -78,10 +79,11 @@ export function holds(st: GameState, c: Culture, cond: Condition): boolean {
 		const n = cond.neighbour,
 			si = slotIndex(n.custom);
 		return neighbours(st, c).some((k) =>
-			customHas(k, si, n.part, (vi, fi) => SLOTS[si].features[fi].values[vi].about?.includes(n.about) ?? false, n.via === 'now' ? k.traits : k.known)
+			customHas(k, si, n.part, (vi, fi) => SLOTS[si].features[fi].values[vi].about?.includes(n.about) ?? false, n.via === 'now' ? k.traits : lastSeen(st, c, k.id).traits)
 		);
 	}
-	if ('stale' in cond) return neighbours(st, c).some((k) => st.era - k.knownEra > cond.stale);
+	// A neighbour met again after time apart, or met as kin of a people not seen for that long (2s).
+	if ('stale' in cond) return neighbours(st, c).some((k) => reunion(st, c, k.id, cond.stale));
 	if ('event' in cond) return st.events.includes(cond.event);
 	if ('fired' in cond) return st.story.some((r) => r.storylet === cond.fired && (cond.within === undefined || st.era - r.step <= cond.within));
 	if ('answered' in cond)
@@ -159,8 +161,10 @@ export function apply(st: GameState, c: Culture, cons: Consequence[]): void {
 	cons.forEach((k) => {
 		if ('log' in k) st.log.push({ era: st.era, text: k.log.replace(/\{leader\}/g, leaderOf(c).name) });
 		else if ('ladder' in k) moveRoute(c, k.ladder.route, k.ladder.do, k.ladder.by);
-		else if ('strand' in k) bandsFor(st, c, k.of ?? ['self']).forEach((target) => writeStrand(target, c, k.strand, k.by));
-		else if ('prosperity' in k) writeStrand(c, c, 'morale', k.prosperity); // STUD: legacy shim until the corpus pass remaps the answers
+		else if ('strand' in k) {
+			if (k.strand === 'standing') bandsFor(st, c, k.of).forEach((named) => addDeed(st, named, c, k.by));
+			else bandsFor(st, c, k.of ?? ['self']).forEach((target) => writeStrand(target, k.strand, k.by));
+		} else if ('prosperity' in k) writeStrand(c, 'morale', k.prosperity); // STUD: legacy shim until the corpus pass remaps the answers
 		else if ('set' in k) {
 			const si = slotIndex(k.set.custom),
 				fi = si < 0 ? -1 : partIndex(si, k.set.part);

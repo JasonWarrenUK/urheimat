@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/engine';
 import type { GameState, Storylet } from '$lib/types';
 import { begin, defaultStep, endEra, newGame, startTiles } from './engine';
+import { latest, recordOf } from './knowledge';
 import { SLOTS } from './slots';
 import { STORYLETS, answer, apply, fire, holds, unrecognisedKinds } from './storylets';
 
@@ -58,14 +59,21 @@ describe('conditions', () => {
 			fi = part(si, 'stance');
 		const bar = SLOTS[si].features[fi].values.findIndex((v) => v.id === 'bar');
 		const welcome = SLOTS[si].features[fi].values.findIndex((v) => v.id === 'welcome');
-		k.known[si][fi] = [bar];
+		const seen = recordOf(c, k.id)!;
+		latest(seen).traits[si][fi] = [bar];
 		k.traits[si][fi] = [welcome];
 		expect(holds(st, c, { neighbour: { custom: 'guest', part: 'stance', about: 'boundary' } })).toBe(true);
 		expect(holds(st, c, { neighbour: { custom: 'guest', part: 'stance', about: 'boundary', via: 'now' } })).toBe(false);
-		k.knownEra = 0;
+		// Met again as step 4 ended, after last being seen at step 0: four steps apart.
 		st.era = 5;
+		expect(holds(st, c, { stale: 3 })).toBe(false);
+		seen.sightings.push({ ...latest(seen), from: 4, to: 4 });
 		expect(holds(st, c, { stale: 3 })).toBe(true);
 		expect(holds(st, c, { stale: 6 })).toBe(false);
+		// Still in sight a step later: no longer a reunion.
+		latest(seen).to = 5;
+		st.era = 6;
+		expect(holds(st, c, { stale: 3 })).toBe(false);
 	});
 
 	it('reads this step\'s events and the engine\'s own history', () => {

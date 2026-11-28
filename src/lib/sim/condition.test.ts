@@ -5,6 +5,7 @@ import { conditionStep, daughterCondition, numbersTier, readStrand, trendOf, wri
 import { begin, defaultStep, endEra, newGame, startTiles } from './engine';
 import { workReading } from './food';
 import { record } from './history';
+import { addDeed, standingOf } from './knowledge';
 import { apply, holds } from './storylets';
 
 // The stud's behaviour is placeholder; these tests pin the contracts that stay: where each strand
@@ -19,25 +20,24 @@ function fresh(seed = fixtures.seed): GameState {
 const player = (st: GameState) => st.cultures[st.playerId as number];
 
 describe('reading and writing strands', () => {
-	it('reads stored strands, derives food and derives standing as the mean regard', () => {
+	it('reads stored strands, derives food and derives standing as the mean regard of the bands that know it', () => {
 		const st = fresh(),
 			c = player(st);
 		expect(readStrand(st, c, 'numbers')).toBe(c.condition.numbers);
-		expect(readStrand(st, c, 'standing')).toBe(0);
-		c.condition.standing = { 1: 2, 2: 4 };
-		expect(readStrand(st, c, 'standing')).toBe(3);
+		const regards = Object.values(standingOf(st, c));
+		expect(regards).toHaveLength(st.cultures.length - 1);
+		expect(readStrand(st, c, 'standing')).toBeCloseTo(regards.reduce((a, b) => a + b, 0) / regards.length);
+		addDeed(st, st.cultures[1], c, 6);
+		expect(readStrand(st, c, 'standing')).toBeCloseTo((regards.reduce((a, b) => a + b, 0) + 6) / regards.length);
 		expect(readStrand(st, c, 'food')).toBeGreaterThan(0);
 	});
-	it('writes the factors, clamps what has a range and records standing on the target against the source', () => {
+	it('writes the factors and clamps what has a range', () => {
 		const st = fresh(),
-			c = player(st),
-			other = st.cultures[1];
-		writeStrand(c, c, 'morale', 100);
+			c = player(st);
+		writeStrand(c, 'morale', 100);
 		expect(c.condition.morale).toBe(10);
-		writeStrand(c, c, 'numbers', -1000000);
+		writeStrand(c, 'numbers', -1000000);
 		expect(c.condition.numbers).toBe(0);
-		writeStrand(other, c, 'standing', 2);
-		expect(other.condition.standing[c.id]).toBe(2);
 	});
 	it('applies a strand consequence to the bands it names, and to none for a name nobody meets', () => {
 		const st = fresh(),
@@ -45,8 +45,9 @@ describe('reading and writing strands', () => {
 		const before = c.condition.buffer;
 		apply(st, c, [{ strand: 'buffer', by: 3 }]);
 		expect(c.condition.buffer).toBe(before + 3);
+		const deeds = () => st.cultures.flatMap((k) => k.knowledge.records.flatMap((r) => r.deeds));
 		apply(st, c, [{ strand: 'standing', by: 1, of: ['parent'] }]);
-		expect(Object.keys(c.condition.standing)).toEqual([]);
+		expect(deeds()).toEqual([]);
 	});
 	it('applies the legacy prosperity consequence to morale until the corpus is remapped', () => {
 		const st = fresh(),
@@ -60,8 +61,9 @@ describe('reading and writing strands', () => {
 			c = player(st);
 		const daughter = st.cultures.find((k) => k.id !== c.id)!;
 		daughter.parent = c.id;
+		const before0 = standingOf(st, c)[daughter.id];
 		apply(st, c, [{ strand: 'standing', by: 2, of: ['daughters'] }]);
-		expect(daughter.condition.standing[c.id]).toBe(2);
+		expect(standingOf(st, c)[daughter.id]).toBeCloseTo(before0 + 2);
 		c.parent = daughter.id;
 		const before = daughter.condition.buffer;
 		apply(st, c, [{ strand: 'buffer', by: 0.1, of: ['parent'] }]);

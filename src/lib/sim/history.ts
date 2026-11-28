@@ -1,4 +1,5 @@
 import type { BandEventKind, Culture, CultureTraits, FoodReading, GameState, StrandId, StrandSnapshot } from '$lib/types';
+import { standingOf } from './knowledge';
 
 // What the sim keeps for the notebook (2DS.3): a snapshot of every strand of every band at the end
 // of each step ("Hard times and good": condition over time), with the band's seat and customs as
@@ -11,14 +12,14 @@ const copyTraits = (traits: CultureTraits): CultureTraits => traits.map((fv) => 
 // left behind, so a transition compares what happened with what happened before. The seat and the
 // traits are read as the step leaves them, after any move and every answered pull.
 export function snapshot(st: GameState, c: Culture, food: FoodReading): StrandSnapshot {
-	const { numbers, buffer, health, morale, standing } = c.condition;
+	const { numbers, buffer, health, morale } = c.condition;
 	return {
 		step: st.era,
 		numbers,
 		buffer,
 		health,
 		morale,
-		standing: { ...standing },
+		standing: standingOf(st, c),
 		food,
 		x: c.x,
 		y: c.y,

@@ -136,8 +136,7 @@ export interface Culture {
 	condition: BandCondition;
 	conserv: number;
 	drive: Drive;
-	known: CultureTraits;
-	knownEra: number;
+	knowledge: Knowledge;
 	migrated: boolean;
 	bornEra: number;
 	diedEra: number | null;
@@ -216,6 +215,57 @@ export type WritableStrandId = Exclude<StrandId, 'food'>;
 
 // Which bands a consequence acts on, resolved when it is applied. Open: the set of references.
 export type BandRef = 'self' | 'parent' | 'daughters' | 'contacts';
+export type OtherBandRef = Exclude<BandRef, 'self'>;
+
+// ---------- dated knowledge (4SD.13) ----------
+// What each band knows of the peoples around it (2DS.1, decisions 2k, 2s, 2v, 2w). A band holds
+// records of peoples as it believes them to be, never of bands as they are: each meeting is judged
+// by the name the people give, then by resemblance against its dated records, and true identity is
+// never consulted. `band` on a
+// sighting is provenance only, for the notebook's scholars and truth toggle (M5) and for finding
+// where a band filed its last sighting of someone; recognition never reads it.
+export interface Sighting {
+	from: number; // the step this picture was first seen
+	to: number; // the last step it was seen unchanged
+	traits: CultureTraits; // a copy: later changes never reach it
+	absent: string[];
+	name: string; // what the people call themselves, as heard
+	tier: number; // the size tier seen (6SL.6 NUMBERS_TIERS)
+	x: number;
+	y: number;
+	band: number;
+}
+
+// Regard won or lost by a storylet answer (6SL.20), dated so a re-filing can move it with the
+// sightings it was earned under.
+export interface Deed {
+	step: number;
+	by: number;
+}
+
+// A record moved its later sightings to another (2w): a people was heard by an older name the record
+// holds, so the sightings filed since under other names were someone else. The step, which record
+// lost them, which took them and how many moved.
+export interface Refiling {
+	step: number;
+	from: number;
+	to: number;
+	moved: number;
+}
+
+export interface PeopleRecord {
+	id: number; // unique within the holding band
+	sightings: Sighting[]; // oldest first
+	kinOf: number | null; // the record this people was taken to be kin of when first filed
+	parent: boolean; // the people this band split from
+	deeds: Deed[];
+}
+
+export interface Knowledge {
+	next: number; // the id the next record takes
+	records: PeopleRecord[];
+	refiled: Refiling[];
+}
 
 // The derived food of one step: what the land and the customs yield, what the numbers need, and how
 // the two stand. Adequacy below 1 is hunger.
@@ -245,7 +295,7 @@ export interface StrandSnapshot {
 	buffer: number;
 	health: number;
 	morale: number;
-	standing: Record<number, number>;
+	standing: Record<number, number>; // each regarding band's regard for this one then, derived, by band id
 	food: FoodReading;
 	x: number;
 	y: number;
@@ -258,7 +308,8 @@ export interface BandCondition {
 	buffer: number; // surplus carried between steps, capped by how well the food keeps and how settled the band is
 	health: number;
 	morale: number;
-	standing: Record<number, number>; // each other band's regard for this one, by band id
+	// Standing is not stored here: it is each other band's regard, derived on read from the records
+	// they hold (knowledge.ts, 6SL.20).
 	seatSteps: number; // steps in a row on the current seat; stands in for settledness until 4SD.11
 	// The tiles the band cultivates, as "x,y" keys, held across steps (the hoe and the plough share
 	// them), and how many steps in a row they have gone unneeded. Itinerant sources hold no tiles.
@@ -398,7 +449,7 @@ export type Condition =
 	// (which may be stale), `now` the neighbour's actual customs. A storylet that reads `known` and
 	// resolves on `now` plays the gap between what a band believes of its kin and what is true.
 	| { neighbour: { custom: string; about: Noun; part?: string; via?: 'known' | 'now' } }
-	| { stale: number } // some neighbour in contact was last known more than so many steps ago
+	| { stale: number } // a neighbour met again this step after more than so many steps apart, or met as kin of a people not seen for that long
 	| { event: StepEvent } // happened to the band this step
 	| { fired: string; within?: number } // a storylet fired, within so many steps
 	| { answered: { storylet: string; answer: string }; within?: number }
@@ -414,7 +465,8 @@ export type Consequence =
 	// A strand moves by `by`, on the bands named in `of` (the band itself when absent). Food is not
 	// writable, and standing always names the bands whose regard changes: naming none is an error.
 	| { strand: Exclude<WritableStrandId, 'standing'>; by: number; of?: BandRef[] }
-	| { strand: 'standing'; by: number; of: [BandRef, ...BandRef[]] }
+	// The named bands' regard for the answering band moves; a band cannot regard itself.
+	| { strand: 'standing'; by: number; of: [OtherBandRef, ...OtherBandRef[]] }
 	// What the answer does to a ladder route in play. Every answer to a ladder situation states one
 	// for each route it names (a corpus test enforces it); letting a situation lie is always a refusal.
 	| { ladder: { route: string; do: LadderMove; by?: number } }
