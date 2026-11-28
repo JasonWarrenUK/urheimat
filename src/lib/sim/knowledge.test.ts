@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/engine';
 import type { Culture, CultureTraits, GameState } from '$lib/types';
 import { numbersTier } from './condition';
-import { begin, contact, defaultStep, endEra, newGame, startTiles } from './engine';
+import { begin, contact, defaultStep, endEra, newGame, seenByPlayer, startTiles } from './engine';
 import { LIKENESS_MIDPOINT, LIKENESS_REGARD, NUMBERS_TIERS, PARENT_REGARD, RECOGNISE_CLOSE, RECOGNISE_PARTIAL, SIZE_REGARD } from './figures';
 import { addDeed, inheritKnowledge, knownPeoples, lastSeen, latest, meet, recordOf, regard, reunion, sightAll, standingOf, witnessSplit } from './knowledge';
 import { deserialiseState, serialiseState, SCHEMA_VERSION } from './serialise';
@@ -151,6 +151,27 @@ describe('seeing', () => {
 		expect(contact(st, a, b)).toBe(0.5);
 		sightAll(st);
 		expect(latest(r).to).toBe(2);
+	});
+});
+
+describe('the chronicle', () => {
+	it('tells another band\'s events only when the player\'s band sees it, and everything once it is gone', () => {
+		const st = fresh(),
+			a = player(st),
+			b = st.cultures[1];
+		st.map.tiles = st.map.tiles.map((row) => row.map(() => 'steppe'));
+		st.cultures.forEach((c) => (c.x = c.y = 0));
+		a.x = 1;
+		a.y = 1;
+		b.x = 4;
+		b.y = 1;
+		expect(seenByPlayer(st, a)).toBe(true);
+		expect(seenByPlayer(st, b)).toBe(false);
+		b.x = 3;
+		expect(seenByPlayer(st, b)).toBe(true);
+		b.x = 4;
+		a.alive = false;
+		expect(seenByPlayer(st, b)).toBe(true);
 	});
 });
 

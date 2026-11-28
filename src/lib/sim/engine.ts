@@ -13,7 +13,7 @@ import type {
 	Terrain
 } from '$lib/types';
 import { conditionStep, daughterCondition, startingCondition } from './condition';
-import { HOME_SHARE, MIN_START, SPLIT_NUMBERS } from './figures';
+import { HOME_SHARE, MIN_START, SIGHT_CONTACT, SPLIT_NUMBERS } from './figures';
 import { foodReading, homePopulation, makeViable, workReading, type Work } from './food';
 import { emit, record } from './history';
 import { emptyKnowledge, inheritKnowledge, seedScattering, sightAll, witnessSplit } from './knowledge';
@@ -169,6 +169,15 @@ function genMap(r: () => number): GameMap {
 
 const inb = (x: number, y: number): boolean => x >= 0 && x < W && y >= 0 && y < H;
 export const dist = (a: Point, b: Point): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
+// Whether the player's band sees what happens to a band this step, so the chronicle may tell it
+// (4SD.13): its own events always, another band's only at contact SIGHT_CONTACT or above while the
+// player's band lives. After it is gone the chronicle tells the world as it is.
+export function seenByPlayer(st: GameState, c: Culture): boolean {
+	if (c.isPlayer || st.playerId === null) return true;
+	const p = st.cultures[st.playerId];
+	return !p.alive || contact(st, p, c) >= SIGHT_CONTACT;
+}
 
 export function contact(st: GameState, a: Culture, b: Culture): number {
 	if (!a.alive || !b.alive) return 0;
@@ -365,7 +374,7 @@ function aiMove(st: GameState, c: Culture): void {
 				best = { x, y };
 			}
 		}
-	if (best && tryMove(st, c, best.x, best.y))
+	if (best && tryMove(st, c, best.x, best.y) && seenByPlayer(st, c))
 		st.log.push({ era: st.era, text: `The ${c.name} move to the ${st.map.tiles[best.y][best.x]}.` });
 }
 
@@ -396,18 +405,20 @@ function trySplit(st: GameState, c: Culture, forced: boolean): Culture | null {
 	d.lands = { ...c.lands };
 	st.cultures.push(d);
 	emit(st, 'split', c.id, `${d.id}: unspecified`);
-	st.log.push({ era: st.era, text: `A daughter band leaves the ${c.name}: the ${d.name}, on the ${st.map.tiles[t.y][t.x]}, led by ${founder.name}.` });
+	if (seenByPlayer(st, c)) st.log.push({ era: st.era, text: `A daughter band leaves the ${c.name}: the ${d.name}, on the ${st.map.tiles[t.y][t.x]}, led by ${founder.name}.` });
 	return d;
 }
 
 // A band ends: it is dead, and what it kept is lost. `reason` names the route that ended it.
 function endBand(st: GameState, c: Culture, reason: string): void {
+	const seen = seenByPlayer(st, c);
 	c.alive = false;
 	c.diedEra = st.era;
-	st.log.push({
-		era: st.era,
-		text: `The ${c.name} are no more; what they kept is lost.${c.isPlayer ? ' Your testimony ends here.' : ''}`
-	});
+	if (seen)
+		st.log.push({
+			era: st.era,
+			text: `The ${c.name} are no more; what they kept is lost.${c.isPlayer ? ' Your testimony ends here.' : ''}`
+		});
 	emit(st, 'death', c.id, reason);
 	if (c.isPlayer) st.playerDead = true;
 }

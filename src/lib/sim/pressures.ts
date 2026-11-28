@@ -1,5 +1,5 @@
 import type { Answer, Culture, GameState, MapTerrain, Pressure, Pull, PullSource, Situation, Terrain } from '$lib/types';
-import { aff, contact, setName, vname } from './engine';
+import { aff, contact, seenByPlayer, setName, vname } from './engine';
 import { emitChange } from './history';
 import { NEAR, SCARCITY_LENS, UPHEAVAL_LENS } from './lens';
 import { heldAbout, isActive, isAvailable } from './predicates';
@@ -356,8 +356,7 @@ export function resolve(st: GameState, c: Culture, pr: Pressure, chosen: string 
 	const next = applyPull(st, c, p, chosen === 'third' && pr.third !== null ? pr.third : p.value);
 	const after = setName(p.custom, p.part, next);
 	const how = chosen === 'third' ? (p.source.kind === 'neighbour' ? `their means, your reason` : 'the meaning kept') : cause(st, c, p);
-	const known = c.isPlayer || contact(st, st.cultures[st.playerId as number], c) >= 0.5;
-	if (!known) return;
+	if (!seenByPlayer(st, c)) return;
 	const who = c.isPlayer ? 'Among your people' : `Among the ${c.name}`;
 	const what = !before ? `gains <em>${after}</em>` : !after ? `loses <em>${before}</em>` : `changes: <em>${before}</em> becomes <em>${after}</em>`;
 	st.log.push({ era: st.era, text: `${who}, ${lower(p.custom)} (${label(p)}) ${what}, ${how}.` });
