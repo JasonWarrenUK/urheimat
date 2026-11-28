@@ -3,7 +3,8 @@
 		"name": "PHASE_1",
 		"path": "docs/roadmaps/PHASE_1.md",
 		"project": "Urheimat",
-		"min_plugin": "2.7.0",
+		"artefact": "docs/artefacts/roadmap-phase-1.html",
+		"min_plugin": "3.0.0",
 		"archived": false,
 		"externalGates": [
 			{
@@ -282,7 +283,8 @@
 							"6SL.1"
 						],
 						"notes": "What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w).",
-						"assignee": "Jason"
+						"assignee": "Jason",
+						"started": "2026-11-28"
 					},
 					{
 						"id": "4SD.14",
@@ -705,7 +707,9 @@
 						"dependsOn": [
 							"6SL.6"
 						],
-						"notes": "Stored per band as each other band's regard, read from its dated knowledge (2k, 2s); the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md)."
+						"notes": "Stored per band as each other band's regard, read from its dated knowledge (2k, 2s); the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
+						"assignee": "Jason",
+						"started": "2026-11-28"
 					},
 					{
 						"id": "6SL.21",
