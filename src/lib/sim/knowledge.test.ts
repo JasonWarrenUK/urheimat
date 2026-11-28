@@ -339,13 +339,14 @@ describe('regard and standing (6SL.20)', () => {
 		expect(standingOf(st, d)[c.id]).toBeCloseTo(theirsBefore);
 	});
 
-	it('gives a band that has never seen the answerer a record of it at the deed', () => {
+	it('files no deed with a band that has never seen the answerer, and grants it no sighting', () => {
 		const st = fresh(),
 			c = player(st),
 			d = st.cultures[1];
 		d.knowledge.records = [];
 		addDeed(st, d, c, 1);
-		expect(recordOf(d, c.id)!.deeds).toEqual([{ step: st.era, by: 1 }]);
+		expect(d.knowledge.records).toEqual([]);
+		expect(standingOf(st, c)[d.id]).toBeUndefined();
 	});
 });
 

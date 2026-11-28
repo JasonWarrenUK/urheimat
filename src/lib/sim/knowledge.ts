@@ -252,11 +252,11 @@ export function standingOf(st: GameState, c: Culture): Record<number, number> {
 }
 
 // A storylet answer moves the named band's regard for the band that answered (6SL.20). The deed is
-// filed against the record the named band takes the answerer to be, and a band that has never seen
-// the answerer meets it now.
+// filed against the record the named band takes the answerer to be. A band that has never seen the
+// answerer holds no regard for it and files nothing: `contacts` reaches neighbours down to contact
+// 0.2, below what a band sees in full (SIGHT_CONTACT), and a deed never grants a sighting.
 export function addDeed(st: GameState, named: Culture, answerer: Culture, by: number): void {
-	const r = recordOf(named, answerer.id) ?? (meet(st, named, [answerer]).get(answerer.id) as PeopleRecord);
-	r.deeds.push({ step: st.era, by });
+	recordOf(named, answerer.id)?.deeds.push({ step: st.era, by });
 }
 
 // What a band last saw of another, for the player-facing readers that still speak of bands as they
