@@ -65,7 +65,7 @@ export const render = (slot: number, fv: (PartValue | null)[]): string =>
 	SLOTS[slot].render(fv.map((v, f) => (!isActiveIn(SLOTS[slot], fv, f) ? '' : v === null ? '…' : v.map((vi) => SLOTS[slot].features[f].values[vi].name).join(', '))));
 export const vname = (slot: number, f: number, v: number): string => SLOTS[slot].features[f].values[v].name;
 export const setName = (slot: number, f: number, v: readonly number[]): string => v.map((vi) => vname(slot, f, vi)).join(', ');
-const clone = (traits: CultureTraits): CultureTraits => traits.map((fv) => fv.map((v) => v.slice()));
+export const clone = (traits: CultureTraits): CultureTraits => traits.map((fv) => fv.map((v) => v.slice()));
 // Two held sets are the same when they hold the same members, in any order.
 export const sameSet = (a: readonly number[], b: readonly number[]): boolean => a.length === b.length && a.every((v) => b.includes(v));
 export const sameCustom = (a: readonly PartValue[], b: readonly PartValue[]): boolean => a.every((v, i) => sameSet(v, b[i]));

@@ -1,6 +1,6 @@
 import type { Culture, CultureTraits, GameState, Knowledge, PeopleRecord, Sighting } from '$lib/types';
 import { numbersTier } from './condition';
-import { contact } from './engine';
+import { clone, contact } from './engine';
 import {
 	LIKENESS_MIDPOINT,
 	LIKENESS_REGARD,
@@ -29,8 +29,6 @@ import { bandSimilarity } from './similarity';
 // other band's regard for it, read from the records whose latest sighting is of it; the aggregate
 // prestige needs is the mean, derived on read (history.ts meanStanding).
 
-const copyTraits = (traits: CultureTraits): CultureTraits => traits.map((fv) => fv.map((v) => v.slice()));
-
 export const emptyKnowledge = (): Knowledge => ({ next: 0, records: [], refiled: [] });
 
 export const latest = (r: PeopleRecord): Sighting => r.sightings[r.sightings.length - 1];
@@ -40,7 +38,7 @@ export function sightingOf(st: GameState, y: Culture): Sighting {
 	return {
 		from: st.era,
 		to: st.era,
-		traits: copyTraits(y.traits),
+		traits: clone(y.traits),
 		absent: y.absent.slice(),
 		name: y.name,
 		tier: numbersTier(y.condition.numbers),
@@ -52,15 +50,30 @@ export function sightingOf(st: GameState, y: Culture): Sighting {
 
 // Likeness is read for every regard and every unknown name, and bandSimilarity is costly, so it is
 // cached by the two pictures' contents. A sighting's traits never change; a band's own do, and the
-// fingerprint follows them. The cache is cleared when it grows large.
+// fingerprint follows them. Each distinct picture is interned once as a small id and the cache is
+// keyed by the pair of ids, so a picture's text is stored once however many pairs it is in. Both
+// maps are cleared together when the cache grows large.
 const fingerprint = (t: CultureTraits): string => t.map((fv) => fv.map((v) => v.join('+')).join(',')).join('|');
+const pictureIds = new Map<string, number>();
 const likenessCache = new Map<string, number>();
 const LIKENESS_CACHE_LIMIT = 20000;
+function pictureId(t: CultureTraits): number {
+	const f = fingerprint(t);
+	let id = pictureIds.get(f);
+	if (id === undefined) {
+		id = pictureIds.size;
+		pictureIds.set(f, id);
+	}
+	return id;
+}
 function likeness(a: CultureTraits, b: CultureTraits): number {
-	const key = `${fingerprint(a)}#${fingerprint(b)}`;
+	if (likenessCache.size >= LIKENESS_CACHE_LIMIT) {
+		likenessCache.clear();
+		pictureIds.clear();
+	}
+	const key = `${pictureId(a)}:${pictureId(b)}`;
 	const hit = likenessCache.get(key);
 	if (hit !== undefined) return hit;
-	if (likenessCache.size >= LIKENESS_CACHE_LIMIT) likenessCache.clear();
 	const v = bandSimilarity(a, b) ?? 0;
 	likenessCache.set(key, v);
 	return v;
@@ -181,7 +194,7 @@ const copyKnowledge = (k: Knowledge): Knowledge => ({
 		kinOf: r.kinOf,
 		parent: false, // the parent's parent is not the daughter's; its own parent record is added after
 		deeds: r.deeds.map((d) => ({ ...d })),
-		sightings: r.sightings.map((s) => ({ ...s, traits: copyTraits(s.traits), absent: s.absent.slice() }))
+		sightings: r.sightings.map((s) => ({ ...s, traits: clone(s.traits), absent: s.absent.slice() }))
 	}))
 });
 
