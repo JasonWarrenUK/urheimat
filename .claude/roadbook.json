@@ -282,7 +282,7 @@
 						"dependsOn": [
 							"6SL.1"
 						],
-						"notes": "What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w).",
+						"notes": "What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w). Built name first, customs second (decided 2026-11-28): a people giving a known name is that people whatever its customs, and resemblance grades only an unknown name. A split seen while in contact with the parent is known (the daughter is kin of the parent); a daughter of an unseen split met later can be taken for its parent's people under a new name, until the parent is heard by its own name again and the daughter is re-filed as its kin. Name drift (4SD.22) widens mistaken identity to bands renamed out of sight.",
 						"assignee": "Jason",
 						"started": "2026-11-28"
 					},
@@ -375,6 +375,25 @@
 						"softDependsOn": [
 							"6SL.17"
 						]
+					},
+					{
+						"id": "4SD.21",
+						"description": "Bring the-tongue's sound-change engine into urheimat, deciding how it is shared (a vendored copy or a package extracted for both games)",
+						"status": "todo",
+						"dependsOn": [],
+						"notes": "The engine lives in ../the-tongue (src/lib/engine/): sound change runs on a lexicon of phone-id arrays (phonology.ts driftRule, applyRuleToWord), and phonology pulls in syllable, syntax, lexicon, rng and types, about 1,600 lines. the-tongue is a SvelteKit app, not a package. How it is shared was left open on 2026-11-28 and is decided here. Urheimat's genName makes plain syllable strings, so names need a phone-id form.",
+						"assignee": "Jason"
+					},
+					{
+						"id": "4SD.22",
+						"description": "Band names drift by sound change: a band's self-name shifts over the steps, so a people met again after long apart may give a name the band no longer knows. Recognition then falls back to resemblance, and the 2s and 2w mistaken identities happen in play",
+						"status": "blocked",
+						"dependsOn": [
+							"4SD.21",
+							"4SD.13"
+						],
+						"notes": "4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).",
+						"assignee": "Jason"
 					}
 				]
 			},
@@ -390,7 +409,8 @@
 						"dependsOn": [
 							"4SD.12",
 							"4SD.13",
-							"4SD.14"
+							"4SD.14",
+							"4SD.22"
 						],
 						"notes": "The scholars know the end state perfectly and cannot converse with anyone. For a vanished band they have material remains, others' writing about it, its own writing and tales among other peoples. The chronicle is one record among several. The evidence kinds widen beyond those four; undecided candidates are listed in the 2DS.3 log. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2o, 2p, 2q) and the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 5a, 5b).",
 						"assignee": "Jason"
@@ -454,7 +474,8 @@
 						"status": "blocked",
 						"dependsOn": [
 							"5RC.5",
-							"4SD.15"
+							"4SD.15",
+							"4SD.22"
 						],
 						"notes": "Recounts the whole run so the player is reminded of what happened. Band chapters are a chronological narrative followed by short thematic sections. Remarks on the scholars' errors in its own voice; carries the silences. Decided in the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 1e, 1f, 3c, 3i, 4e, 6e).",
 						"assignee": "Jason"
@@ -595,7 +616,7 @@
 							"6SL.6",
 							"6SL.8"
 						],
-						"notes": "The daughter's condition is derived from the parent's condition, the narrative reason for the split and the land it spawns on. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2d, 4g) and the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md). Routes are data on 6SL.6's ladder engine: hunger, quarrel and open land, with the numbers tier as one more input; a standing avenue waits for the leaders' internal reputation strand. A split arrives as a situation whose acceptance and refusal both carry pros and cons; refusing while the pressure remains climbs to higher-stakes storylets, live split pulls combine into one situation, and a forced split at the top tier is rare. Heads are shared by reason: hunger sends out those the land cannot feed, a quarrel a faction, open land a small party; the daughter starts with that reason's health and morale. Deletes 6SL.6's interim AI split roll. The cause of the original scattering is either this task's first split resolved by consent at era 0 or 6SL.14's intro; 6SL.6 starts the bands from a share of the home tile's capacity and names no cause.",
+						"notes": "The daughter's condition is derived from the parent's condition, the narrative reason for the split and the land it spawns on. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2d, 4g) and the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md). Routes are data on 6SL.6's ladder engine: hunger, quarrel and open land, with the numbers tier as one more input; a standing avenue waits for the leaders' internal reputation strand. A split arrives as a situation whose acceptance and refusal both carry pros and cons; refusing while the pressure remains climbs to higher-stakes storylets, live split pulls combine into one situation, and a forced split at the top tier is rare. Heads are shared by reason: hunger sends out those the land cannot feed, a quarrel a faction, open land a small party; the daughter starts with that reason's health and morale. Deletes 6SL.6's interim AI split roll. The cause of the original scattering is either this task's first split resolved by consent at era 0 or 6SL.14's intro; 6SL.6 starts the bands from a share of the home tile's capacity and names no cause. From 4SD.13 and 6SL.20: a daughter inherits its parent's records and deeds (so its parent's regard for other bands) and regards its parent PARENT_REGARD higher. A split over a philosophical difference (a schism or quarrel) may break both: the reason for the split decides what the daughter keeps.",
 						"assignee": "Jason"
 					},
 					{

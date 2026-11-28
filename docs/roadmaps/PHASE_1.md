@@ -72,7 +72,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
 - [ ] **4SD.12**: Writing as a gated custom in grades, from tallies to full record _(blocked: depends on 6SL.5, 4SD.11)_
   - Note: A settled band reaches it sooner. Each grade fixes more of what the band knows into the record; early writing does not mean a full record. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2n, 3j).
 - [ ] **4SD.13**: Dated knowledge between every pair of bands, with recognition by graded resemblance _(depends on 6SL.1)_
-  - Note: What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w).
+  - Note: What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w). Built name first, customs second (decided 2026-11-28): a people giving a known name is that people whatever its customs, and resemblance grades only an unknown name. A split seen while in contact with the parent is known (the daughter is kin of the parent); a daughter of an unseen split met later can be taken for its parent's people under a new name, until the parent is heard by its own name again and the daughter is re-filed as its kin. Name drift (4SD.22) widens mistaken identity to bands renamed out of sight.
 - [ ] **4SD.14**: Tag material traces value by value across the corpus, without presuming the corpus's customs are valid categories: a custom such as the sacred drink may describe nothing real, and the pass should say so rather than tag around it _(depends on 2DS.1)_
   - Note: Some values of a custom leave remains and others do not; the category level is too coarse. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2l).
 - [x] **4SD.15**: Record history: each band's custom changes and positions, step by step, in the history 6SL.6 starts
@@ -86,6 +86,10 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: With realistic densities a forager band of 150 works about five tiles of 100 square kilometres, so the 9 by 7 map cannot hold the ten bands the cap allows. Touches genMap (its seeded draws, so every seeded result and the baselines move), startTiles, contact (the distance bands), the cap on live bands, the world map display and the evidence scripts. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md, Range).
 - [ ] **4SD.20**: Tile range: how range interacts with moves, splits, crowding, standing, conflict and territory, including a design spike on how bands share tiles _(blocked: depends on 4SD.19, 6SL.10, 6SL.11, 6SL.20)_
   - Note: 6SL.6 builds range scoped to food and livelihood: tiles are a shared commons and nothing is claimed. This task explores how range meets the other mechanisms: where a move or a daughter band can go and why, the open-land and hunger split avenues, crowding as a death route (6SL.19), neighbours' regard for a band that wears shared land (6SL.20), raids and absorption (6SL.17, 4SD.9) and territory (4SD.11). It opens with a design spike on how bands share tiles (commons, exclusive claims, persistent claims), which 4SD.11 follows. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md, Range).
+- [ ] **4SD.21**: Bring the-tongue's sound-change engine into urheimat, deciding how it is shared (a vendored copy or a package extracted for both games)
+  - Note: The engine lives in ../the-tongue (src/lib/engine/): sound change runs on a lexicon of phone-id arrays (phonology.ts driftRule, applyRuleToWord), and phonology pulls in syllable, syntax, lexicon, rng and types, about 1,600 lines. the-tongue is a SvelteKit app, not a package. How it is shared was left open on 2026-11-28 and is decided here. Urheimat's genName makes plain syllable strings, so names need a phone-id form.
+- [ ] **4SD.22**: Band names drift by sound change: a band's self-name shifts over the steps, so a people met again after long apart may give a name the band no longer knows. Recognition then falls back to resemblance, and the 2s and 2w mistaken identities happen in play _(blocked: depends on 4SD.21, 4SD.13)_
+  - Note: 4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).
 
 ---
 
@@ -93,7 +97,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
 
 **Goal:** Make the scholars fallible in ways that reward how the player played, not just what survived.
 
-- [ ] **5RC.1**: The evidence model: what the scholars can draw on, band by band _(blocked: depends on 4SD.12, 4SD.13, 4SD.14)_
+- [ ] **5RC.1**: The evidence model: what the scholars can draw on, band by band _(blocked: depends on 4SD.12, 4SD.13, 4SD.14, 4SD.22)_
   - Note: The scholars know the end state perfectly and cannot converse with anyone. For a vanished band they have material remains, others' writing about it, its own writing and tales among other peoples. The chronicle is one record among several. The evidence kinds widen beyond those four; undecided candidates are listed in the 2DS.3 log. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2o, 2p, 2q) and the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 5a, 5b).
 - [ ] **5RC.2**: Attestation derived from the evidence model, band by band and value by value, never from a random roll _(blocked: depends on 5RC.1)_
   - Note: A band that kept carved stones, held a long stable period or sat in broad contact leaves more for the scholars. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2q).
@@ -104,7 +108,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: Opens on the scholars' side; a flip lands on the other book's contents page. Introduction followed by a UI link to your line's trail of chapters; contents with world summaries first, then bands as a family tree; chapter pages link to contents, parent and daughters and every band named in the prose. Prose only, no totals. Deterministic from the stored run so an archived notebook can be rebuilt. Decided in the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 3a, 3d, 3e, 4b to 4d, 6a to 6f, 7b).
 - [ ] **5RC.6**: The scholars' book: one named scholar's account, over the peoples and family tree the scholars believe in _(blocked: depends on 5RC.5, 5RC.3)_
   - Note: The scholar comes from a small authored cast; their biases tip close calls only. Sources are cited. Rival schools are the other cast members, cited by name. A band can be given a wrong origin entirely. A vanished band's chapter is shorter and hedged by evidence kind; a band with no evidence has no chapter. Decided in the 2DS.1 spike (2i) and the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 1d, 3b, 3f to 3j, 5a, 5c).
-- [ ] **5RC.7**: The true book: an omniscient history of every band, in a voice distinct from the scholar's _(blocked: depends on 5RC.5, 4SD.15)_
+- [ ] **5RC.7**: The true book: an omniscient history of every band, in a voice distinct from the scholar's _(blocked: depends on 5RC.5, 4SD.15, 4SD.22)_
 - [ ] **5RC.8**: Partial credit in reconstruction: a near verdict with partial points when the scholars land on a similar value _(blocked: depends on 4SD.4, 5RC.3)_
   - Note: Recounts the whole run so the player is reminded of what happened. Band chapters are a chronological narrative followed by short thematic sections. Remarks on the scholars' errors in its own voice; carries the silences. Decided in the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 1e, 1f, 3c, 3i, 4e, 6e).
 
@@ -133,7 +137,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
 - [ ] **6SL.9**: Band memory: what the people remember of each custom's past fades by generation and breaks at a split, while the spirit's view stays complete _(depends on 6SL.1)_
   - Note: Ancestral answers draw on what the band remembers. The spirit is a frame only, never named in the game. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 1d, 1e, 1g, 1h).
 - [ ] **6SL.10**: Split ladders: a daughter band as an outcome of pressure (hunger, quarrel) or opportunity (open land), with the player choosing which branch to follow _(blocked: depends on 6SL.6, 6SL.8)_
-  - Note: The daughter's condition is derived from the parent's condition, the narrative reason for the split and the land it spawns on. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2d, 4g) and the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md). Routes are data on 6SL.6's ladder engine: hunger, quarrel and open land, with the numbers tier as one more input; a standing avenue waits for the leaders' internal reputation strand. A split arrives as a situation whose acceptance and refusal both carry pros and cons; refusing while the pressure remains climbs to higher-stakes storylets, live split pulls combine into one situation, and a forced split at the top tier is rare. Heads are shared by reason: hunger sends out those the land cannot feed, a quarrel a faction, open land a small party; the daughter starts with that reason's health and morale. Deletes 6SL.6's interim AI split roll.
+  - Note: The daughter's condition is derived from the parent's condition, the narrative reason for the split and the land it spawns on. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2d, 4g) and the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md). Routes are data on 6SL.6's ladder engine: hunger, quarrel and open land, with the numbers tier as one more input; a standing avenue waits for the leaders' internal reputation strand. A split arrives as a situation whose acceptance and refusal both carry pros and cons; refusing while the pressure remains climbs to higher-stakes storylets, live split pulls combine into one situation, and a forced split at the top tier is rare. Heads are shared by reason: hunger sends out those the land cannot feed, a quarrel a faction, open land a small party; the daughter starts with that reason's health and morale. Deletes 6SL.6's interim AI split roll. The cause of the original scattering is either this task's first split resolved by consent at era 0 or 6SL.14's intro; 6SL.6 starts the bands from a share of the home tile's capacity and names no cause. From 4SD.13 and 6SL.20: a daughter inherits its parent's records and deeds (so its parent's regard for other bands) and regards its parent PARENT_REGARD higher. A split over a philosophical difference (a schism or quarrel) may break both: the reason for the split decides what the daughter keeps.
 - [ ] **6SL.11**: Moves: forced by events, or player-started with diegetic justification or a consequence _(depends on 6SL.3, 6SL.6)_
   - Note: In the early game a move is the only act the player can start unprompted. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 3s, 4i). From 6SL.6: this task supplies the reason for a move (forced or chosen), which the morale and head costs of a move read; 6SL.6 already cuts the food buffer and resets the seat counter on every whole-band move.
 - [x] **6SL.12**: Storylet corpus, first batch: pressure-agnostic storylets on state the engine already exposes (leaders, succession, the land, contact, the customs a band holds, events, history), enough for a medium run
@@ -173,17 +177,17 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
 
 ```mermaid
 graph LR
-	classDef todo fill:#f6f6f6,stroke:#6f6f6f,color:#6f6f6f
-	classDef inProgress fill:#e8f2ff,stroke:#0071af,color:#0071af
-	classDef blocked fill:#fff8f6,stroke:#e0002b,color:#e0002b,stroke-width:2px
-	classDef paused fill:#fdf4ff,stroke:#b01fe3,color:#b01fe3,stroke-dasharray:4 3
-	classDef deferred fill:#fff8f3,stroke:#ac5c00,color:#ac5c00,stroke-dasharray:2 4,font-style:italic
-	classDef done fill:#e0ffd9,stroke:#008217,color:#008217
-	classDef outOfScope fill:#f6f6f6,stroke:#717171,color:#717171,stroke-dasharray:2 2
-	classDef mile fill:#e3f7ff,stroke:#007590,color:#007590,font-weight:bold
-	classDef external fill:#fff9e5,stroke:#7d6f00,color:#7d6f00,stroke-dasharray:4 3,font-style:italic
-	classDef tierUnderway fill:#c3cede,stroke:#2f3b4c,color:#2f3b4c
-	classDef tierDeferred fill:#dccbb9,stroke:#4a3826,color:#4a3826,stroke-dasharray:6 4
+	classDef todo fill:#f5f6f0,stroke:#4b5a3c,color:#4b5a3c
+	classDef inProgress fill:#ebefef,stroke:#2d5a8c,color:#2d5a8c
+	classDef blocked fill:#f5ece7,stroke:#a3361f,color:#a3361f,stroke-width:2px
+	classDef paused fill:#f3eaea,stroke:#8c1d4c,color:#8c1d4c,stroke-dasharray:4 3
+	classDef deferred fill:#f3efe4,stroke:#8a5a00,color:#8a5a00,stroke-dasharray:2 4,font-style:italic
+	classDef done fill:#edf0e6,stroke:#3c6a1c,color:#3c6a1c
+	classDef outOfScope fill:#fcfcf8,stroke:#686e57,color:#686e57,stroke-dasharray:2 2
+	classDef mile fill:#1d2718,stroke:#1d2718,color:#e7e9cf,font-weight:bold
+	classDef external fill:#e9f1c0,stroke:#1d2718,color:#1d2718,stroke-dasharray:4 3,font-style:italic
+	classDef tierUnderway fill:#cbcfac,stroke:#1d2718,color:#1d2718
+	classDef tierDeferred fill:#d8c4a8,stroke:#1d2718,color:#1d2718,stroke-dasharray:6 4
 	subgraph tier0["Core · underway"]
 		1FN.1["1FN.1: Create the public GitHub repository and…"]
 		1FN.2["1FN.2: Deploy the current client-side game to V…"]
@@ -201,9 +205,11 @@ graph LR
 		4SD.10["4SD.10: Expand the corpus: more customs, more p…"]
 		4SD.14["4SD.14: Tag material traces value by value acro…"]
 		4SD.17["4SD.17: Band-held belief: a band holds one read…"]
+		4SD.21["4SD.21: Bring the-tongue's sound-change engine…"]
 		5RC.5["5RC.5: Notebook shell: two books (the scholars'…"]
 		6SL.1["6SL.1: World step and leaders: a fixed 25-year…"]
-		4SD.13["4SD.13: Dated knowledge between every pair of b…"]
+		4SD.13["4SD.13: Dated knowledge between every pair of… ▸"]
+		4SD.22["4SD.22: Band names drift by sound change: a ban…"]
 		6SL.2["6SL.2: Remove the order menu and the action bud…"]
 		6SL.5["6SL.5: Prerequisite structure and storylet engi…"]
 		6SL.9["6SL.9: Band memory: what the people remember of…"]
@@ -246,7 +252,7 @@ graph LR
 		6SL.17["6SL.17: Cross-band relationships: warfare (inte…"]
 		6SL.18["6SL.18: Storylet corpus, second batch: storylet…"]
 		6SL.19["6SL.19: Death ladders: famine, attrition, starv…"]
-		6SL.20["6SL.20: Standing: each band's regard for anothe…"]
+		6SL.20["6SL.20: Standing: each band's regard for anot… ▸"]
 		6SL.21["6SL.21: Surplus storylets: a surplus building,…"]
 	end
 	subgraph tier1["Secondary · deferred"]
@@ -289,6 +295,7 @@ graph LR
 	4SD.14 --> M4
 	4SD.14 --> 5RC.1
 	4SD.17 --> M4
+	4SD.21 --> 4SD.22
 	5RC.5 --> 3PL.4
 	5RC.5 --> 5RC.6
 	5RC.5 --> 5RC.7
@@ -297,8 +304,11 @@ graph LR
 	6SL.1 --> 4SD.15
 	6SL.1 --> 6SL.15
 	6SL.1 --> 6SL.17
-	4SD.13 --> M4
+	4SD.13 --> 4SD.22
 	4SD.13 --> 5RC.1
+	4SD.22 --> M4
+	4SD.22 --> 5RC.1
+	4SD.22 --> 5RC.7
 	6SL.2 --> 6SL.5
 	6SL.2 --> 6SL.14
 	6SL.2 --> 6SL.3
@@ -391,8 +401,9 @@ graph LR
 	6SL.20 --> 6SL.21
 	6SL.21 --> M6
 	7SC.1 --> M7
-	class 3PL.3,4SD.10,4SD.13,4SD.14,4SD.17,4SD.18,4SD.19,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.20,6SL.4,6SL.8,6SL.9 todo
-	class 2DS.2,3PL.4,4SD.11,4SD.12,4SD.20,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.7 blocked
+	class 3PL.3,4SD.10,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.4,6SL.8,6SL.9 todo
+	class 4SD.13,6SL.20 inProgress
+	class 2DS.2,3PL.4,4SD.11,4SD.12,4SD.20,4SD.22,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.7 blocked
 	class 7SC.1 deferred
 	class 1FN.1,1FN.2,2DS.1,2DS.3,3PL.1,3PL.2,3PL.5,4SD.15,4SD.16,4SD.2,4SD.4,6SL.1,6SL.12,6SL.2,6SL.3,6SL.5,6SL.6 done
 	class tier0 tierUnderway
