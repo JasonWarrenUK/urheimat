@@ -92,6 +92,8 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: 4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).
 - [ ] **4SD.23**: Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone _(blocked: depends on 4SD.13)_
   - Note: 4SD.13 sees a band in full at contact 0.5 or above (SIGHT_CONTACT) and not at all below it, so a neighbour at 0.2 keeps its last full picture. This task gives the nearer half of that range a partial picture, which changes how recognition compares sightings. Decided on the 4SD.13 branch (docs/spikes/4SD.13-dated-knowledge-log.md).
+- [ ] **4SD.24**: Decide what the map, kin cards, peoples counter and trait rows show once the player's band is gone, so they agree with the chronicle _(blocked: depends on 4SD.13)_
+  - Note: Deferred from the PR #15 review (src/lib/components/WorldMap.svelte:96). Since 4SD.13 those views read the player's band's records through knownPeoples, which freeze when it dies because sightAll skips dead bands, while seenByPlayer opens the chronicle to the whole world after death; during 'Let the ages pass' the log reports moves, splits and deaths the faded map never shows. On main both showed truth. Options: truth after death on every view (a branch in knownPeoples, needing a colour and id for a band with no record), belief after death in the chronicle too (drop the !p.alive branch of seenByPlayer) or keep both and record it in the 4SD.13 log.
 
 ---
 
@@ -159,7 +161,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: The family is voiceless at first. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 5g).
 - [ ] **6SL.19**: Death ladders: famine, attrition, starved and shunned, and small and shunned, each a ladder of situations ending in the band's end _(blocked: depends on 6SL.6, 6SL.20)_
   - Note: Four routes written as data on 6SL.6's ladder engine: famine (adequacy below need once the buffer is spent), attrition (numbers below what keeps a band going), starved and shunned (food with standing) and small and shunned (numbers with standing). Every answer carries pros and cons; refusing while the strands stay low climbs the tiers, the top tier ends the band, and live pulls combine into one situation. Deletes 6SL.6's interim death rule and emits structured events for the notebook. Sudden deaths (raid, plague, massacre) are a later task. Small and shunned ends in extinction until 4SD.9 gives it absorption. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
-- [ ] **6SL.20**: Standing: each band's regard for another, stored per band and moved by storylet answers, relative size, parentage and shared customs _(depends on 6SL.6)_
+- [ ] **6SL.20**: Standing: each band's regard for another, derived from its dated knowledge and moved by storylet answers, relative size, parentage and shared customs _(depends on 6SL.6)_
   - Note: Stored per band as each other band's regard, read from its dated knowledge (2k, 2s); the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
 - [ ] **6SL.21**: Surplus storylets: a surplus building, drawing on the buffer, the buffer nearly spent and the cap reached, with rationing acting on health and morale _(blocked: depends on 6SL.6, 6SL.20)_
   - Note: Storylets reading 6SL.6's buffer against its cap and against numbers. Rationing costs health and saves stores; a feast lifts morale and spends them. Gift and beg answers act on a named neighbour in contact (the band's buffer, standing and the neighbour's own buffer) as stand-ins until 4SD.9 gives real trade. Loss of the buffer (stores rot, raids, a sick herd) is a sudden event for a later task. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
@@ -213,6 +215,7 @@ graph LR
 		4SD.13["4SD.13: Dated knowledge between every pair of… ▸"]
 		4SD.22["4SD.22: Band names drift by sound change: a ban…"]
 		4SD.23["4SD.23: Partial sightings: below contact 0.5 a…"]
+		4SD.24["4SD.24: Decide what the map, kin cards, peoples…"]
 		6SL.2["6SL.2: Remove the order menu and the action bud…"]
 		6SL.5["6SL.5: Prerequisite structure and storylet engi…"]
 		6SL.9["6SL.9: Band memory: what the people remember of…"]
@@ -307,11 +310,13 @@ graph LR
 	6SL.1 --> 6SL.17
 	4SD.13 --> 4SD.22
 	4SD.13 --> 4SD.23
+	4SD.13 --> 4SD.24
 	4SD.13 --> 5RC.1
 	4SD.22 --> M4
 	4SD.22 --> 5RC.1
 	4SD.22 --> 5RC.7
 	4SD.23 --> M4
+	4SD.24 --> M4
 	6SL.2 --> 6SL.5
 	6SL.2 --> 6SL.14
 	6SL.2 --> 6SL.3
@@ -413,7 +418,7 @@ graph LR
 	7SC.1 --> M7
 	class 3PL.3,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.4,6SL.8,6SL.9 todo
 	class 4SD.13,6SL.20 inProgress
-	class 2DS.2,3PL.4,4SD.10,4SD.11,4SD.12,4SD.20,4SD.22,4SD.23,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.22,6SL.7 blocked
+	class 2DS.2,3PL.4,4SD.10,4SD.11,4SD.12,4SD.20,4SD.22,4SD.23,4SD.24,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.22,6SL.7 blocked
 	class 7SC.1 deferred
 	class 1FN.1,1FN.2,2DS.1,2DS.3,3PL.1,3PL.2,3PL.5,4SD.15,4SD.16,4SD.2,4SD.4,6SL.1,6SL.12,6SL.2,6SL.3,6SL.5,6SL.6 done
 	class tier0 tierUnderway

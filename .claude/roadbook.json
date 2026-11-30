@@ -407,6 +407,16 @@
 						],
 						"notes": "4SD.13 sees a band in full at contact 0.5 or above (SIGHT_CONTACT) and not at all below it, so a neighbour at 0.2 keeps its last full picture. This task gives the nearer half of that range a partial picture, which changes how recognition compares sightings. Decided on the 4SD.13 branch (docs/spikes/4SD.13-dated-knowledge-log.md).",
 						"assignee": "Jason"
+					},
+					{
+						"id": "4SD.24",
+						"description": "Decide what the map, kin cards, peoples counter and trait rows show once the player's band is gone, so they agree with the chronicle",
+						"status": "blocked",
+						"dependsOn": [
+							"4SD.13"
+						],
+						"notes": "Deferred from the PR #15 review (src/lib/components/WorldMap.svelte:96). Since 4SD.13 those views read the player's band's records through knownPeoples, which freeze when it dies because sightAll skips dead bands, while seenByPlayer opens the chronicle to the whole world after death; during 'Let the ages pass' the log reports moves, splits and deaths the faded map never shows. On main both showed truth. Options: truth after death on every view (a branch in knownPeoples, needing a colour and id for a band with no record), belief after death in the chronicle too (drop the !p.alive branch of seenByPlayer) or keep both and record it in the 4SD.13 log.",
+						"assignee": "Jason"
 					}
 				]
 			},
@@ -736,12 +746,12 @@
 					},
 					{
 						"id": "6SL.20",
-						"description": "Standing: each band's regard for another, stored per band and moved by storylet answers, relative size, parentage and shared customs",
+						"description": "Standing: each band's regard for another, derived from its dated knowledge and moved by storylet answers, relative size, parentage and shared customs",
 						"status": "todo",
 						"dependsOn": [
 							"6SL.6"
 						],
-						"notes": "Stored per band as each other band's regard, read from its dated knowledge (2k, 2s); the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
+						"notes": "Derived on read as each other band's regard from its dated knowledge (2k, 2s), with only the deeds of storylet answers stored on its records; the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
 						"assignee": "Jason",
 						"started": "2026-11-28"
 					},
