@@ -152,6 +152,29 @@ describe('seeing', () => {
 		sightAll(st);
 		expect(latest(r).to).toBe(2);
 	});
+
+	it('shows a band seen as the step ended and then gone that step as out of sight, never as in contact', () => {
+		const st = fresh(),
+			a = player(st),
+			b = st.cultures[1],
+			c = st.cultures[2];
+		st.map.tiles = st.map.tiles.map((row) => row.map(() => 'steppe'));
+		st.cultures.forEach((k) => (k.x = k.y = 0));
+		a.x = 1;
+		a.y = 1;
+		b.x = 2;
+		b.y = 1;
+		c.x = 1;
+		c.y = 2;
+		st.era = 3;
+		sightAll(st);
+		// Sightings run before deaths, so b is seen in its final step and ends as that step closes.
+		b.alive = false;
+		st.era++;
+		const view = (id: number) => knownPeoples(st, a).find((p) => p.record === recordOf(a, id)!.id)!;
+		expect(view(b.id)).toMatchObject({ contact: null, step: 3 });
+		expect(view(c.id).contact).toBe(1);
+	});
 });
 
 describe('the chronicle', () => {
@@ -188,6 +211,8 @@ describe('correction (2w)', () => {
 		c.name = 'Impostors';
 		st.era = 2;
 		expect(meet(st, a, [c]).get(c.id)).toBe(rb);
+		// A step's answers come before its sightings, so the first deed earned under c is a step later.
+		st.era = 3;
 		addDeed(st, a, c, 3);
 		expect(rb.deeds).toHaveLength(1);
 		// The real b is met again by its own name.
@@ -199,8 +224,29 @@ describe('correction (2w)', () => {
 		const moved = recordOf(a, c.id)!;
 		expect(moved).not.toBe(rb);
 		expect(moved.kinOf).toBe(rb.id);
-		expect(moved.deeds).toEqual([{ step: 2, by: 3 }]);
+		expect(moved.deeds).toEqual([{ step: 3, by: 3 }]);
 		expect(a.knowledge.refiled).toEqual([{ step: 4, from: rb.id, to: moved.id, moved: 1 }]);
+	});
+
+	it('keeps a deed earned on the step the first misfiled sighting was taken with the real people', () => {
+		const st = fresh(),
+			a = player(st),
+			b = st.cultures[1],
+			c = st.cultures[2];
+		a.knowledge.records = a.knowledge.records.filter((r) => latest(r).band !== c.id);
+		const rb = recordOf(a, b.id)!;
+		c.traits = b.traits.map((fv) => fv.map((v) => v.slice()));
+		c.name = 'Impostors';
+		// Step 2 as endEra runs it: the answer naming a first, then the sightings as the step ends.
+		st.era = 2;
+		addDeed(st, a, b, 5);
+		expect(meet(st, a, [c]).get(c.id)).toBe(rb);
+		st.era = 3;
+		addDeed(st, a, c, 3);
+		st.era = 4;
+		meet(st, a, [b]);
+		expect(rb.deeds).toEqual([{ step: 2, by: 5 }]);
+		expect(recordOf(a, c.id)!.deeds).toEqual([{ step: 3, by: 3 }]);
 	});
 });
 

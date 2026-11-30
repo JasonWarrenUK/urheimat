@@ -107,7 +107,8 @@ function file(r: PeopleRecord, s: Sighting): void {
 // 2w: a people is heard by a name a record holds, and the record has sightings under other names
 // filed since that name was last heard. Those were someone else, taken for this people by
 // resemblance: they move (with the deeds earned under them) to a new record, filed as kin of the old
-// one, and the move is kept for the notebook.
+// one, and the move is kept for the notebook. A step's answers come before its sightings, so a deed
+// dated the step the first of those sightings was taken was earned by this people and stays.
 function correct(st: GameState, k: Knowledge, seen: Sighting[]): void {
 	k.records.slice().forEach((r) => {
 		const heard = seen.filter((s) => r.sightings.some((o) => o.name === s.name));
@@ -118,8 +119,8 @@ function correct(st: GameState, k: Knowledge, seen: Sighting[]): void {
 		const cut = moved[0].from;
 		const kin = newRecord(k, moved[0], r.id);
 		kin.sightings.push(...moved.slice(1));
-		kin.deeds = r.deeds.filter((d) => d.step >= cut);
-		r.deeds = r.deeds.filter((d) => d.step < cut);
+		kin.deeds = r.deeds.filter((d) => d.step > cut);
+		r.deeds = r.deeds.filter((d) => d.step <= cut);
 		k.refiled.push({ step: st.era, from: r.id, to: kin.id, moved: moved.length });
 	});
 }
@@ -253,8 +254,8 @@ export function standingOf(st: GameState, c: Culture): Record<number, number> {
 
 // A storylet answer moves the named band's regard for the band that answered (6SL.20). The deed is
 // filed against the record the named band takes the answerer to be. A band that has never seen the
-// answerer holds no regard for it and files nothing: `contacts` reaches neighbours down to contact
-// 0.2, below what a band sees in full (SIGHT_CONTACT), and a deed never grants a sighting.
+// answerer holds no regard for it and files nothing: `contacts` reaches every neighbour in any
+// contact at all, below what a band sees in full (SIGHT_CONTACT), and a deed never grants a sighting.
 export function addDeed(st: GameState, named: Culture, answerer: Culture, by: number): void {
 	recordOf(named, answerer.id)?.deeds.push({ step: st.era, by });
 }
@@ -306,7 +307,8 @@ export function peopleView(st: GameState, x: Culture, r: PeopleRecord): PeopleVi
 	const s = latest(r);
 	const names = r.sightings.map((o) => o.name).filter((n, i, all) => n !== s.name && all.indexOf(n) === i);
 	const elder = r.kinOf === null ? undefined : x.knowledge.records.find((k) => k.id === r.kinOf);
-	const seenNow = s.to >= st.era - 1;
+	// A band seen as the last step ended may have ended with it (sightings run before deaths).
+	const seenNow = s.to >= st.era - 1 && st.cultures[s.band].alive;
 	return {
 		record: r.id,
 		name: s.name,
