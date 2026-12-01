@@ -3,7 +3,8 @@
 		"name": "PHASE_1",
 		"path": "docs/roadmaps/PHASE_1.md",
 		"project": "Urheimat",
-		"min_plugin": "2.7.0",
+		"artefact": "docs/artefacts/roadmap-phase-1.html",
+		"min_plugin": "3.0.0",
 		"archived": false,
 		"externalGates": [
 			{
@@ -241,10 +242,11 @@
 					{
 						"id": "4SD.10",
 						"description": "Expand the corpus: more customs, more parts per custom, more values per part",
-						"status": "todo",
+						"status": "blocked",
 						"dependsOn": [
 							"2DS.1",
-							"4SD.16"
+							"4SD.16",
+							"6SL.22"
 						],
 						"notes": "Content work. Depends on the tagging task because new values are written with their ids, tags, readings, material and affinities as they are added; the funeral pilot set the shape (atomic parts, stages, rule-values). From 4SD.16: how gender is assigned (birth, rite, choice); the hero's passage as a reading family; a grain kind for substance so a harvest feast can shadow it. From 6SL.6: dividing livelihood labour by the kinds a band recognises is 4SD.18's, which assumes recognised kinds as the vocabulary gender assignment settles.",
 						"assignee": "Jason"
@@ -281,8 +283,9 @@
 						"dependsOn": [
 							"6SL.1"
 						],
-						"notes": "What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w).",
-						"assignee": "Jason"
+						"notes": "What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w). Built name first, customs second (decided 2026-11-28): a people giving a known name is that people whatever its customs, and resemblance grades only an unknown name. A split seen while in contact with the parent is known (the daughter is kin of the parent); a daughter of an unseen split met later can be taken for its parent's people under a new name, until the parent is heard by its own name again and the daughter is re-filed as its kin. Name drift (4SD.22) widens mistaken identity to bands renamed out of sight.",
+						"assignee": "Jason",
+						"started": "2026-11-28"
 					},
 					{
 						"id": "4SD.14",
@@ -344,7 +347,8 @@
 						"notes": "The current values hard-code two genders. The change reaches the labour tags that pull descent and residence (PULLS in slots.ts), the cross-custom constraint on sex nouns (6SL.5), how gender is assigned (4SD.10) and the unrecognised condition. Replaces and deletes the interim labour rule in 6SL.6's food model. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
 						"softDependsOn": [
 							"4SD.10"
-						]
+						],
+						"assignee": "Jason"
 					},
 					{
 						"id": "4SD.19",
@@ -357,7 +361,8 @@
 						"softDependsOn": [
 							"6SL.10",
 							"6SL.11"
-						]
+						],
+						"assignee": "Jason"
 					},
 					{
 						"id": "4SD.20",
@@ -373,6 +378,45 @@
 						"softDependsOn": [
 							"6SL.17"
 						]
+					},
+					{
+						"id": "4SD.21",
+						"description": "Bring the-tongue's sound-change engine into urheimat, deciding how it is shared (a vendored copy or a package extracted for both games)",
+						"status": "todo",
+						"dependsOn": [],
+						"notes": "The engine lives in ../the-tongue (src/lib/engine/): sound change runs on a lexicon of phone-id arrays (phonology.ts driftRule, applyRuleToWord), and phonology pulls in syllable, syntax, lexicon, rng and types, about 1,600 lines. the-tongue is a SvelteKit app, not a package. How it is shared was left open on 2026-11-28 and is decided here. Urheimat's genName makes plain syllable strings, so names need a phone-id form.",
+						"assignee": "Jason"
+					},
+					{
+						"id": "4SD.22",
+						"description": "Band names drift by sound change: a band's self-name shifts over the steps, so a people met again after long apart may give a name the band no longer knows. Recognition then falls back to resemblance, and the 2s and 2w mistaken identities happen in play",
+						"status": "blocked",
+						"dependsOn": [
+							"4SD.21",
+							"4SD.13"
+						],
+						"notes": "4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).",
+						"assignee": "Jason"
+					},
+					{
+						"id": "4SD.23",
+						"description": "Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone",
+						"status": "blocked",
+						"dependsOn": [
+							"4SD.13"
+						],
+						"notes": "4SD.13 sees a band in full at contact 0.5 or above (SIGHT_CONTACT) and not at all below it, so a neighbour at 0.2 keeps its last full picture. This task gives the nearer half of that range a partial picture, which changes how recognition compares sightings. Decided on the 4SD.13 branch (docs/spikes/4SD.13-dated-knowledge-log.md).",
+						"assignee": "Jason"
+					},
+					{
+						"id": "4SD.24",
+						"description": "Decide what the map, kin cards, peoples counter and trait rows show once the player's band is gone, so they agree with the chronicle",
+						"status": "blocked",
+						"dependsOn": [
+							"4SD.13"
+						],
+						"notes": "Deferred from the PR #15 review (src/lib/components/WorldMap.svelte:96). Since 4SD.13 those views read the player's band's records through knownPeoples, which freeze when it dies because sightAll skips dead bands, while seenByPlayer opens the chronicle to the whole world after death; during 'Let the ages pass' the log reports moves, splits and deaths the faded map never shows. On main both showed truth. Options: truth after death on every view (a branch in knownPeoples, needing a colour and id for a band with no record), belief after death in the chronicle too (drop the !p.alive branch of seenByPlayer) or keep both and record it in the 4SD.13 log.",
+						"assignee": "Jason"
 					}
 				]
 			},
@@ -388,7 +432,8 @@
 						"dependsOn": [
 							"4SD.12",
 							"4SD.13",
-							"4SD.14"
+							"4SD.14",
+							"4SD.22"
 						],
 						"notes": "The scholars know the end state perfectly and cannot converse with anyone. For a vanished band they have material remains, others' writing about it, its own writing and tales among other peoples. The chronicle is one record among several. The evidence kinds widen beyond those four; undecided candidates are listed in the 2DS.3 log. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2o, 2p, 2q) and the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 5a, 5b).",
 						"assignee": "Jason"
@@ -452,7 +497,8 @@
 						"status": "blocked",
 						"dependsOn": [
 							"5RC.5",
-							"4SD.15"
+							"4SD.15",
+							"4SD.22"
 						],
 						"notes": "Recounts the whole run so the player is reminded of what happened. Band chapters are a chronological narrative followed by short thematic sections. Remarks on the scholars' errors in its own voice; carries the silences. Decided in the 2DS.3 spike (docs/spikes/2DS.3-notebook-design.md, decisions 1e, 1f, 3c, 3i, 4e, 6e).",
 						"assignee": "Jason"
@@ -593,7 +639,7 @@
 							"6SL.6",
 							"6SL.8"
 						],
-						"notes": "The daughter's condition is derived from the parent's condition, the narrative reason for the split and the land it spawns on. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2d, 4g) and the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md). Routes are data on 6SL.6's ladder engine: hunger, quarrel and open land, with the numbers tier as one more input; a standing avenue waits for the leaders' internal reputation strand. A split arrives as a situation whose acceptance and refusal both carry pros and cons; refusing while the pressure remains climbs to higher-stakes storylets, live split pulls combine into one situation, and a forced split at the top tier is rare. Heads are shared by reason: hunger sends out those the land cannot feed, a quarrel a faction, open land a small party; the daughter starts with that reason's health and morale. Deletes 6SL.6's interim AI split roll. The cause of the original scattering is either this task's first split resolved by consent at era 0 or 6SL.14's intro; 6SL.6 starts the bands from a share of the home tile's capacity and names no cause.",
+						"notes": "The daughter's condition is derived from the parent's condition, the narrative reason for the split and the land it spawns on. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2d, 4g) and the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md). Routes are data on 6SL.6's ladder engine: hunger, quarrel and open land, with the numbers tier as one more input; a standing avenue waits for the leaders' internal reputation strand. A split arrives as a situation whose acceptance and refusal both carry pros and cons; refusing while the pressure remains climbs to higher-stakes storylets, live split pulls combine into one situation, and a forced split at the top tier is rare. Heads are shared by reason: hunger sends out those the land cannot feed, a quarrel a faction, open land a small party; the daughter starts with that reason's health and morale. Deletes 6SL.6's interim AI split roll. The cause of the original scattering is either this task's first split resolved by consent at era 0 or 6SL.14's intro; 6SL.6 starts the bands from a share of the home tile's capacity and names no cause. From 4SD.13 and 6SL.20: a daughter inherits its parent's records and deeds (so its parent's regard for other bands) and regards its parent PARENT_REGARD higher. A split over a philosophical difference (a schism or quarrel) may break both: the reason for the split decides what the daughter keeps.",
 						"assignee": "Jason"
 					},
 					{
@@ -700,12 +746,14 @@
 					},
 					{
 						"id": "6SL.20",
-						"description": "Standing: each band's regard for another, stored per band and moved by storylet answers, relative size, parentage and shared customs",
+						"description": "Standing: each band's regard for another, derived from its dated knowledge and moved by storylet answers, relative size, parentage and shared customs",
 						"status": "todo",
 						"dependsOn": [
 							"6SL.6"
 						],
-						"notes": "Stored per band as each other band's regard, read from its dated knowledge (2k, 2s); the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md)."
+						"notes": "Derived on read as each other band's regard from its dated knowledge (2k, 2s), with only the deeds of storylet answers stored on its records; the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
+						"assignee": "Jason",
+						"started": "2026-11-28"
 					},
 					{
 						"id": "6SL.21",
@@ -716,6 +764,16 @@
 							"6SL.20"
 						],
 						"notes": "Storylets reading 6SL.6's buffer against its cap and against numbers. Rationing costs health and saves stores; a feast lifts morale and spends them. Gift and beg answers act on a named neighbour in contact (the band's buffer, standing and the neighbour's own buffer) as stand-ins until 4SD.9 gives real trade. Loss of the buffer (stores rot, raids, a sick herd) is a sudden event for a later task. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md)."
+					},
+					{
+						"id": "6SL.22",
+						"description": "Chronicle in natural prose: a custom change reads as what the people now do (\"Our people now lay the dead to rest in a boat\"), never as \"custom (part) changes: X becomes Y\"",
+						"status": "blocked",
+						"dependsOn": [
+							"6SL.14"
+						],
+						"notes": "The lines come from pressures.ts (\"Among the X, custom (part) changes: before becomes after, cause\"). Treatment of the dead has three stages that share part names, so today's lines repeat word for word (\"vessel\" three times in one year): the prose names the stage or folds the stages into one sentence. Two voices: the player's band as \"our people\", another band as \"the Nake now...\", told only when seen (seenByPlayer, 4SD.13). Waits on 6SL.14, which sets the game's voice. 4SD.10 waits on this so new values are written with their phrasing.",
+						"assignee": "Jason"
 					}
 				]
 			},

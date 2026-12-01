@@ -13,9 +13,10 @@ import type {
 	Terrain
 } from '$lib/types';
 import { conditionStep, daughterCondition, startingCondition } from './condition';
-import { HOME_SHARE, MIN_START, SPLIT_NUMBERS } from './figures';
+import { HOME_SHARE, MIN_START, SIGHT_CONTACT, SPLIT_NUMBERS } from './figures';
 import { foodReading, homePopulation, makeViable, workReading, type Work } from './food';
 import { emit, record } from './history';
+import { emptyKnowledge, inheritKnowledge, seedScattering, sightAll, witnessSplit } from './knowledge';
 import { ladderStep } from './ladder';
 import { addUse, idleTiles, workTiles, type TileUse } from './pools';
 import { isActive, isActiveIn, isAvailableIn } from './predicates';
@@ -64,7 +65,7 @@ export const render = (slot: number, fv: (PartValue | null)[]): string =>
 	SLOTS[slot].render(fv.map((v, f) => (!isActiveIn(SLOTS[slot], fv, f) ? '' : v === null ? '…' : v.map((vi) => SLOTS[slot].features[f].values[vi].name).join(', '))));
 export const vname = (slot: number, f: number, v: number): string => SLOTS[slot].features[f].values[v].name;
 export const setName = (slot: number, f: number, v: readonly number[]): string => v.map((vi) => vname(slot, f, vi)).join(', ');
-const clone = (traits: CultureTraits): CultureTraits => traits.map((fv) => fv.map((v) => v.slice()));
+export const clone = (traits: CultureTraits): CultureTraits => traits.map((fv) => fv.map((v) => v.slice()));
 // Two held sets are the same when they hold the same members, in any order.
 export const sameSet = (a: readonly number[], b: readonly number[]): boolean => a.length === b.length && a.every((v) => b.includes(v));
 export const sameCustom = (a: readonly PartValue[], b: readonly PartValue[]): boolean => a.every((v, i) => sameSet(v, b[i]));
@@ -169,6 +170,15 @@ function genMap(r: () => number): GameMap {
 const inb = (x: number, y: number): boolean => x >= 0 && x < W && y >= 0 && y < H;
 export const dist = (a: Point, b: Point): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
+// Whether the player's band sees what happens to a band this step, so the chronicle may tell it
+// (4SD.13): its own events always, another band's only at contact SIGHT_CONTACT or above while the
+// player's band lives. After it is gone the chronicle tells the world as it is.
+export function seenByPlayer(st: GameState, c: Culture): boolean {
+	if (c.isPlayer || st.playerId === null) return true;
+	const p = st.cultures[st.playerId];
+	return !p.alive || contact(st, p, c) >= SIGHT_CONTACT;
+}
+
 export function contact(st: GameState, a: Culture, b: Culture): number {
 	if (!a.alive || !b.alive) return 0;
 	const d = dist(a, b);
@@ -248,8 +258,7 @@ function makeCulture(
 		condition: startingCondition(),
 		conserv: 0.7 + r() * 0.7,
 		drive,
-		known: clone(st.ancestral),
-		knownEra: 0,
+		knowledge: emptyKnowledge(),
 		migrated: false,
 		bornEra: st.era,
 		diedEra: null,
@@ -322,6 +331,7 @@ export function begin(st: GameState, px: number, py: number): GameState {
 	// those customs then decides how it starts.
 	const heads = Math.max(MIN_START, Math.round((HOME_SHARE * homePopulation(st)) / st.cultures.length));
 	st.cultures.forEach((c) => (c.condition.numbers = heads));
+	seedScattering(st);
 	// Every band sets out under a leader of its own, with the family they already have.
 	st.cultures.forEach((c) => found(r, c, 0));
 	st.log.push({
@@ -364,7 +374,7 @@ function aiMove(st: GameState, c: Culture): void {
 				best = { x, y };
 			}
 		}
-	if (best && tryMove(st, c, best.x, best.y))
+	if (best && tryMove(st, c, best.x, best.y) && seenByPlayer(st, c))
 		st.log.push({ era: st.era, text: `The ${c.name} move to the ${st.map.tiles[best.y][best.x]}.` });
 }
 
@@ -388,25 +398,27 @@ function trySplit(st: GameState, c: Culture, forced: boolean): Culture | null {
 	d.condition = daughterCondition(c);
 	d.migrated = true;
 	if (c.isPlayer) d.conserv = 1.2 + r() * 0.3;
-	d.known = clone(c.traits);
-	d.knownEra = st.era;
+	inheritKnowledge(st, c, d);
+	witnessSplit(st, c, d);
 	// The daughter carries what the parent remembers: the values it lost and the lands it lived on.
 	d.lost = c.lost.map((l) => ({ ...l }));
 	d.lands = { ...c.lands };
 	st.cultures.push(d);
 	emit(st, 'split', c.id, `${d.id}: unspecified`);
-	st.log.push({ era: st.era, text: `A daughter band leaves the ${c.name}: the ${d.name}, on the ${st.map.tiles[t.y][t.x]}, led by ${founder.name}.` });
+	if (seenByPlayer(st, c)) st.log.push({ era: st.era, text: `A daughter band leaves the ${c.name}: the ${d.name}, on the ${st.map.tiles[t.y][t.x]}, led by ${founder.name}.` });
 	return d;
 }
 
 // A band ends: it is dead, and what it kept is lost. `reason` names the route that ended it.
 function endBand(st: GameState, c: Culture, reason: string): void {
+	const seen = seenByPlayer(st, c);
 	c.alive = false;
 	c.diedEra = st.era;
-	st.log.push({
-		era: st.era,
-		text: `The ${c.name} are no more; what they kept is lost.${c.isPlayer ? ' Your testimony ends here.' : ''}`
-	});
+	if (seen)
+		st.log.push({
+			era: st.era,
+			text: `The ${c.name} are no more; what they kept is lost.${c.isPlayer ? ' Your testimony ends here.' : ''}`
+		});
 	emit(st, 'death', c.id, reason);
 	if (c.isPlayer) st.playerDead = true;
 }
@@ -466,9 +478,17 @@ export function endEra(st: GameState, step: StepInput): GameState {
 	works.forEach((w) => w.uses.forEach((use, key) => addUse(uses, key, use)));
 	workTiles(st, uses);
 	idleTiles(st, new Set(uses.keys()));
+	const fed = new Map(
+		live.map((c) => {
+			const food = conditionStep(st, c, works.get(c.id) as Work);
+			return [c.id, { food, forced: ladderStep(st, c) }];
+		})
+	);
+	// Every band sees the bands it is in contact with where the step left them, and files what it
+	// sees (4SD.13), so the snapshot's standing reads this step's sightings.
+	sightAll(st);
 	live.forEach((c) => {
-		const food = conditionStep(st, c, works.get(c.id) as Work);
-		const forced = ladderStep(st, c);
+		const { food, forced } = fed.get(c.id)!;
 		record(st, c, food);
 		// INTERIM (deleted by 6SL.19): a band with no heads left is gone. The death ladders replace it.
 		if (c.condition.numbers <= 0) endBand(st, c, 'no one left');
@@ -478,13 +498,6 @@ export function endEra(st: GameState, step: StepInput): GameState {
 			if (ending) endBand(st, c, ending.id);
 		}
 	});
-	if (p.alive)
-		st.cultures.forEach((c) => {
-			if (c.alive && !c.isPlayer && contact(st, p, c) >= 0.5) {
-				c.known = clone(c.traits);
-				c.knownEra = st.era;
-			}
-		});
 	// The coming step's situations: the pressures that surfaced, then storylets whose conditions hold
 	// as that step begins, so the era advances first and the conditions read the new year and leader.
 	st.era++;

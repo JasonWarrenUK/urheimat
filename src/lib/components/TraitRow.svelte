@@ -2,6 +2,7 @@
 	import type { Culture, GameState, MapTerrain } from '$lib/types';
 	import { SLOTS } from '$lib/sim/slots';
 	import { render, sameCustom, sameSet, strains } from '$lib/sim/engine';
+	import { knownPeoples } from '$lib/sim/knowledge';
 
 	interface Props {
 		gameState: GameState;
@@ -16,10 +17,11 @@
 	const absent = $derived(player.absent.includes(slot.id));
 	const changed = $derived(!sameCustom(player.traits[slotIndex], gameState.ancestral[slotIndex]));
 	const strained = $derived(slot.features.filter((_f, fi) => player.traits[slotIndex][fi].some((vi) => strains(slotIndex, fi, vi, terrain))).map((f) => f.label));
-	const kin = $derived(gameState.cultures.filter((c) => c.alive && !c.isPlayer));
-	const wholeCount = $derived(kin.filter((k) => sameCustom(k.known[slotIndex], gameState.ancestral[slotIndex])).length);
+	// Each people's customs as the player's band last saw them, as it believes them to be (4SD.13).
+	const kin = $derived(knownPeoples(gameState, player).map((k) => k.traits));
+	const wholeCount = $derived(kin.filter((k) => sameCustom(k[slotIndex], gameState.ancestral[slotIndex])).length);
 	const partCount = $derived(
-		kin.filter((k) => !sameCustom(k.known[slotIndex], gameState.ancestral[slotIndex]) && k.known[slotIndex].some((v, fi) => sameSet(v, gameState.ancestral[slotIndex][fi]))).length
+		kin.filter((k) => !sameCustom(k[slotIndex], gameState.ancestral[slotIndex]) && k[slotIndex].some((v, fi) => sameSet(v, gameState.ancestral[slotIndex][fi]))).length
 	);
 </script>
 

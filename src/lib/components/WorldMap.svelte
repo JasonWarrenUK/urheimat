@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { GameState, Point } from '$lib/types';
 	import { W, H } from '$lib/sim/engine';
-	import { TERRAIN_COLOUR, CULTURE_COLOUR, themeCanvasColours } from '$lib/sim/display';
+	import { TERRAIN_COLOUR, OWN_COLOUR, peopleColour, themeCanvasColours } from '$lib/sim/display';
+	import { knownPeoples } from '$lib/sim/knowledge';
 
 	interface Props {
 		gameState: GameState;
@@ -70,23 +71,35 @@
 		g.textBaseline = 'middle';
 		g.fillText('✦', gameState.map.cx * ts + ts / 2, gameState.map.cy * ts + ts / 2);
 
-		gameState.cultures.forEach((c) => {
-			if (!c.alive) return;
-			const px = c.x * ts + ts / 2,
-				py = c.y * ts + ts / 2,
+		// The player's band draws the peoples it knows of where it last saw them (4SD.13), faded when
+		// out of sight, so a mistaken identity shows as the band believes it. Before the scattering
+		// there is no player and no band to draw.
+		const mark = (x: number, y: number, colour: string, initial: string, own: boolean, faded: boolean) => {
+			const px = x * ts + ts / 2,
+				py = y * ts + ts / 2,
 				rr = ts * 0.3;
+			g.globalAlpha = faded ? 0.4 : 1;
 			g.beginPath();
 			g.arc(px, py, rr, 0, 7);
-			g.fillStyle = CULTURE_COLOUR[c.id % CULTURE_COLOUR.length];
+			g.fillStyle = colour;
 			g.fill();
-			g.strokeStyle = c.isPlayer ? '#fff' : 'rgba(0,0,0,.6)';
-			g.lineWidth = c.isPlayer ? 3 : 1;
+			g.strokeStyle = own ? theme.markerOwn : theme.markerEdge;
+			g.lineWidth = own ? 3 : 1;
 			g.stroke();
 			g.lineWidth = 1;
-			g.fillStyle = '#1a140e';
+			g.fillStyle = theme.markerInk;
 			g.font = `bold ${Math.round(ts * 0.34)}px serif`;
-			g.fillText(c.name[0], px, py + 1);
-		});
+			g.fillText(initial, px, py + 1);
+			g.globalAlpha = 1;
+		};
+		const player = gameState.playerId === null ? null : gameState.cultures[gameState.playerId];
+		if (player) {
+			const peoples = knownPeoples(gameState, player);
+			[...peoples.filter((k) => k.contact === null), ...peoples.filter((k) => k.contact !== null)].forEach((k) =>
+				mark(k.x, k.y, peopleColour(k.record), k.name[0], false, k.contact === null)
+			);
+			if (player.alive) mark(player.x, player.y, OWN_COLOUR, player.name[0], true, false);
+		}
 
 		if (moveTarget) {
 			const { x, y } = moveTarget;

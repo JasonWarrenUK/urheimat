@@ -1,45 +1,48 @@
 <script lang="ts">
-	import type { Culture, GameState } from '$lib/types';
+	import type { GameState } from '$lib/types';
 	import { SLOTS } from '$lib/sim/slots';
-	import { contact, sameCustom, sameSet, setName } from '$lib/sim/engine';
+	import { sameCustom, sameSet, setName } from '$lib/sim/engine';
 	import { activeParts } from '$lib/sim/predicates';
-	import { CULTURE_COLOUR, TERRAIN_LABEL } from '$lib/sim/display';
+	import { TERRAIN_LABEL, peopleColour } from '$lib/sim/display';
+	import type { PeopleView } from '$lib/sim/knowledge';
 
+	// One people as the player's band believes it to be (4SD.13): the name last heard, how it was
+	// filed and its customs as last seen. A mistaken identity shows as the band believes it.
 	interface Props {
 		gameState: GameState;
-		player: Culture;
-		kin: Culture;
+		people: PeopleView;
 	}
 
-	let { gameState, player, kin }: Props = $props();
+	let { gameState, people }: Props = $props();
 
-	const w = $derived(contact(gameState, player, kin));
+	const w = $derived(people.contact);
 	const rel = $derived(
-		!kin.alive ? `gone in era ${kin.diedEra}` : w >= 1 ? 'close neighbours' : w >= 0.5 ? 'in touch' : w > 0 ? 'distant' : 'out of touch'
+		w === null ? '' : w >= 1 ? 'close neighbours' : w >= 0.5 ? 'in touch' : w > 0 ? 'distant' : 'out of touch'
 	);
-	const terrain = $derived(kin.alive ? gameState.map.tiles[kin.y][kin.x] : null);
+	const terrain = $derived(gameState.map.tiles[people.y][people.x]);
 	const diffs = $derived(
 		SLOTS.map((slot, si) => {
-			if (sameCustom(kin.known[si], gameState.ancestral[si])) return null;
+			if (sameCustom(people.traits[si], gameState.ancestral[si])) return null;
 			const parts = slot.features
-				.map((_f, fi) => (sameSet(kin.known[si][fi], gameState.ancestral[si][fi]) ? null : setName(si, fi, kin.known[si][fi])))
+				.map((_f, fi) => (sameSet(people.traits[si][fi], gameState.ancestral[si][fi]) ? null : setName(si, fi, people.traits[si][fi])))
 				.filter((x): x is string => x !== null);
 			return `${slot.name.toLowerCase()}: ${parts.join(', ')}`;
 		}).filter((x): x is string => x !== null)
 	);
 	// Only parts live in the ancestral culture count; a dormant part was never there to keep.
 	const ancestralParts = $derived(activeParts(gameState.ancestral));
-	const keptParts = $derived(ancestralParts.filter(([si, fi]) => sameSet(kin.known[si][fi], gameState.ancestral[si][fi])).length);
+	const keptParts = $derived(ancestralParts.filter(([si, fi]) => sameSet(people.traits[si][fi], gameState.ancestral[si][fi])).length);
 </script>
 
-<div class="kin" class:dead={!kin.alive}>
+<div class="kin" class:dead={w === null}>
 	<div class="head">
-		<b><span style:color={CULTURE_COLOUR[kin.id % CULTURE_COLOUR.length]}>●</span> the {kin.name}</b>
-		<span class="small muted">{kin.alive ? `${TERRAIN_LABEL[terrain!]}, ` : ''}{rel}</span>
+		<b><span style:color={peopleColour(people.record)}>●</span> the {people.name}</b>
+		<span class="small muted">{w === null ? `last seen on the ${TERRAIN_LABEL[terrain]} in era ${people.step}` : `${TERRAIN_LABEL[terrain]}, ${rel}`}</span>
 	</div>
 	<div class="small faint">
-		{#if kin.parent !== null}daughter of the {gameState.cultures[kin.parent].name}; {/if}
-		as last known (era {kin.knownEra}), keeps {keptParts} of {ancestralParts.length} ancestral parts
+		{#if people.parent}the people you came from; {:else if people.kinOf}kin of the {people.kinOf}; {/if}
+		{#if people.formerNames.length}once called the {people.formerNames.join(', the ')}; {/if}
+		keeps {keptParts} of {ancestralParts.length} ancestral parts, as last seen
 	</div>
 	<div class="diff">
 		{#if diffs.length}

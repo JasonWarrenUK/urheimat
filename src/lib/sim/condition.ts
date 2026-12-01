@@ -3,6 +3,7 @@ import { birthRate, deathRate, demographicNoise, stepHealth, stepNumbers } from 
 import { DAUGHTER_DIVISOR, MAX_STRAND, MOVE_RESERVE_KEPT, NUMBERS_TIERS, START_HEALTH, START_MORALE, START_NUMBERS } from './figures';
 import { foodReading, stepReserve, type Work } from './food';
 import { meanStanding, strandIn } from './history';
+import { standingOf } from './knowledge';
 
 // Condition (6SL.6): the strands a band is made of, how they move each step and how a condition or a
 // consequence reads and writes them. Numbers are a hidden headcount and the player meets only its
@@ -13,7 +14,7 @@ import { meanStanding, strandIn } from './history';
 export const numbersTier = (numbers: number): number => NUMBERS_TIERS.reduce((tier, t, i) => (numbers >= t.from ? i : tier), 0);
 
 export function startingCondition(): BandCondition {
-	return { numbers: START_NUMBERS, buffer: 0, health: START_HEALTH, morale: START_MORALE, standing: {}, seatSteps: 0, fields: [], fieldIdle: 0, ladders: {}, history: [] };
+	return { numbers: START_NUMBERS, buffer: 0, health: START_HEALTH, morale: START_MORALE, seatSteps: 0, fields: [], fieldIdle: 0, ladders: {}, history: [] };
 }
 
 // A daughter band starts from its parent (decision 4g): TUNING STUB, a third of the heads and the
@@ -33,7 +34,7 @@ export function liveTier(c: Culture, route: string): number {
 // One strand now. Food reads as adequacy and standing as the mean regard; the rest are stored.
 export function readStrand(st: GameState, c: Culture, id: StrandId): number {
 	if (id === 'food') return foodReading(st, c).adequacy;
-	if (id === 'standing') return meanStanding(c.condition.standing);
+	if (id === 'standing') return meanStanding(standingOf(st, c));
 	return c.condition[id];
 }
 
@@ -60,13 +61,12 @@ export function conditionLines(st: GameState, c: Culture): string[] {
 
 const clamp = (v: number, hi = MAX_STRAND): number => Math.max(0, Math.min(hi, v));
 
-// A consequence's write. `target` is the band whose strand changes; `source` is the band whose
-// answer it was, whose regard a standing write changes.
-export function writeStrand(target: Culture, source: Culture, id: WritableStrandId, by: number): void {
+// A consequence's write to one band's own strand. Standing is not written here: it is other bands'
+// regard, and a storylet moves it as a deed on their records (knowledge.ts addDeed).
+export function writeStrand(target: Culture, id: Exclude<WritableStrandId, 'standing'>, by: number): void {
 	const k = target.condition;
 	if (id === 'numbers') k.numbers = Math.max(0, Math.round(k.numbers + by));
 	else if (id === 'buffer') k.buffer = Math.max(0, k.buffer + by);
-	else if (id === 'standing') k.standing[source.id] = (k.standing[source.id] ?? 0) + by;
 	else k[id] = clamp(k[id] + by);
 }
 

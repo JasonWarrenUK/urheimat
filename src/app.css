@@ -265,6 +265,13 @@ button.tiny {
 	border-top: 1px solid var(--color-line);
 	margin-top: 14px;
 }
+/* The situations scroll inside the sticky bar, so on a phone a long list of them never covers most
+   of the screen; the step buttons below stay pinned. */
+.situations {
+	max-height: 35vh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
 .actions button {
 	font-size: 14px;
 	padding: 6px 10px;

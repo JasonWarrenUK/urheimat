@@ -15,7 +15,9 @@ import { rngFrom } from './engine';
 // 9: Range: a band carries the fields it cultivates and how long they have gone unneeded.
 // 10: History: each snapshot carries the band's seat, traits and absent customs, and a custom change
 //     is a band event.
-export const SCHEMA_VERSION = 10;
+// 11: Dated knowledge: a culture carries its records of the peoples it has met (known and knownEra
+//     are gone), and standing is derived from those records instead of stored on the condition.
+export const SCHEMA_VERSION = 11;
 
 export function serialiseState(st: GameState): SerializedGameState {
 	const { rng, ...rest } = st;
