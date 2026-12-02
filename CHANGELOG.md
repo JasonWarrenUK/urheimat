@@ -4,6 +4,29 @@ All notable changes to Urheimat are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-01
+
+### Breaking
+
+- Runs saved under the previous schema no longer load; start a new game after updating. The save schema is now version 11, because each band now keeps its own dated records of the peoples it has met, and standing is worked out from those records instead of stored.
+- A storylet consequence that writes standing can no longer name the answering band itself.
+
+### Added
+
+- Bands remember each other. Each band keeps a record of every people it has seen, with dated sightings of their name, customs, size and seat. A new meeting is judged by name first and customs second: a known name is that people, and an unknown one is taken as the same people renamed, their kin or strangers.
+- Bands can mistake one people for another. The daughter of a split nobody saw can be taken for her parent's people until the parent is heard by name again; the band then corrects its records and the notebook logs the refiling.
+- A band sees another in full only at close range: two tiles on open land, or next door across a mountain. Farther off it still feels the neighbour's customs, but its picture stays as last seen.
+- Standing is each band's regard for another, worked out from its records: size, parentage, likeness and the deeds of storylet answers. A storylet answer now moves the named bands' regard for the band that answered; a band that has never seen the answerer holds no regard for it.
+
+### Changed
+
+- The map draws each people your band knows of where it was last seen, faded when out of sight, instead of every living band at its true seat. Peoples keep one colour across the map and the kin cards.
+- Kin cards, trait rows and the peoples counter show what your band believes. The counter reads peoples known and counts only the peoples your band has records of.
+- The chronicle tells another band's moves, splits, deaths and custom changes only when your band can see it, so a mistaken identity is not given away. Once your band is gone it tells the world as it is.
+- A situation about strangers who were kin now comes up on a reunion after time apart, or on a first meeting with kin of a people long unseen, rather than whenever any distant picture was old.
+- A kin card out of sight gives the era it was last seen once, in its heading.
+- On a phone, the situations scroll inside the action bar so the panel above keeps most of the screen.
+
 ## [0.10.0] - 2026-10-16
 
 ### Breaking
@@ -198,7 +221,8 @@ All notable changes to Urheimat are recorded here. The format follows [Keep a Ch
 - Index setup retries after a transient database failure.
 - The local Mongo container binds to loopback only.
 
-[Unreleased]: https://github.com/JasonWarrenUK/urheimat/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/JasonWarrenUK/urheimat/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/JasonWarrenUK/urheimat/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/JasonWarrenUK/urheimat/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/JasonWarrenUK/urheimat/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/JasonWarrenUK/urheimat/compare/v0.7.0...v0.8.0
