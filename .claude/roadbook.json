@@ -191,7 +191,7 @@
 					{
 						"id": "4SD.5",
 						"description": "Prestige asymmetry: borrowing flows down the prestige gradient rather than symmetrically by contact weight",
-						"status": "blocked",
+						"status": "todo",
 						"dependsOn": [
 							"6SL.20"
 						],
@@ -279,13 +279,14 @@
 					{
 						"id": "4SD.13",
 						"description": "Dated knowledge between every pair of bands, with recognition by graded resemblance",
-						"status": "todo",
+						"status": "done",
 						"dependsOn": [
 							"6SL.1"
 						],
 						"notes": "What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w). Built name first, customs second (decided 2026-11-28): a people giving a known name is that people whatever its customs, and resemblance grades only an unknown name. A split seen while in contact with the parent is known (the daughter is kin of the parent); a daughter of an unseen split met later can be taken for its parent's people under a new name, until the parent is heard by its own name again and the daughter is re-filed as its kin. Name drift (4SD.22) widens mistaken identity to bands renamed out of sight.",
 						"assignee": "Jason",
-						"started": "2026-11-28"
+						"started": "2026-11-28",
+						"ended": "2026-12-01"
 					},
 					{
 						"id": "4SD.14",
@@ -401,7 +402,7 @@
 					{
 						"id": "4SD.23",
 						"description": "Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone",
-						"status": "blocked",
+						"status": "todo",
 						"dependsOn": [
 							"4SD.13"
 						],
@@ -411,7 +412,7 @@
 					{
 						"id": "4SD.24",
 						"description": "Decide what the map, kin cards, peoples counter and trait rows show once the player's band is gone, so they agree with the chronicle",
-						"status": "blocked",
+						"status": "todo",
 						"dependsOn": [
 							"4SD.13"
 						],
@@ -710,7 +711,7 @@
 					{
 						"id": "6SL.17",
 						"description": "Cross-band relationships: warfare (internal versus external) as band state, raids and feuds between bands, and killings between bands",
-						"status": "blocked",
+						"status": "todo",
 						"dependsOn": [
 							"6SL.1",
 							"4SD.16",
@@ -734,7 +735,7 @@
 					{
 						"id": "6SL.19",
 						"description": "Death ladders: famine, attrition, starved and shunned, and small and shunned, each a ladder of situations ending in the band's end",
-						"status": "blocked",
+						"status": "todo",
 						"dependsOn": [
 							"6SL.6",
 							"6SL.20"
@@ -747,18 +748,19 @@
 					{
 						"id": "6SL.20",
 						"description": "Standing: each band's regard for another, derived from its dated knowledge and moved by storylet answers, relative size, parentage and shared customs",
-						"status": "todo",
+						"status": "done",
 						"dependsOn": [
 							"6SL.6"
 						],
 						"notes": "Derived on read as each other band's regard from its dated knowledge (2k, 2s), with only the deeds of storylet answers stored on its records; the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).",
 						"assignee": "Jason",
-						"started": "2026-11-28"
+						"started": "2026-11-28",
+						"ended": "2026-12-01"
 					},
 					{
 						"id": "6SL.21",
 						"description": "Surplus storylets: a surplus building, drawing on the buffer, the buffer nearly spent and the cap reached, with rationing acting on health and morale",
-						"status": "blocked",
+						"status": "todo",
 						"dependsOn": [
 							"6SL.6",
 							"6SL.20"

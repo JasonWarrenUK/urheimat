@@ -55,7 +55,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: Strain is per custom only, and pressures are simply the situations of the turn. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 5b).
 - [x] **4SD.4**: Semantic drift: place feature values on a similarity graph so drift favours near neighbours
   - Note: Sky to Storm should be likelier than Sky to Sea. This also lets the scholars reconstruct a plausible intermediate rather than only a right or wrong value.
-- [ ] **4SD.5**: Prestige asymmetry: borrowing flows down the prestige gradient rather than symmetrically by contact weight _(blocked: depends on 6SL.20)_
+- [ ] **4SD.5**: Prestige asymmetry: borrowing flows down the prestige gradient rather than symmetrically by contact weight _(depends on 6SL.20)_
   - Note: Creates the areal-feature trap: unrelated neighbours converging because they all copied the same prosperous culture. Prestige reads the standing strand of condition (6SL.20). Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 5e).
 - [ ] **4SD.6**: Second founding stock: seed two unrelated ancestral cultures at game start _(depends on 2DS.1)_
   - Note: The player's line still descends from one stock; the second exists to contaminate the record and to make a mistaken origin possible (spike decision 2i).
@@ -71,7 +71,7 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: A band's seat is the tile it holds. Food now comes from the tiles its range works (6SL.6: itinerant sources afresh each step, fields held, tiles a shared commons), so spike decision 3k's single seat no longer holds for food; claims, ownership and crowding between bands are decided here, after 4SD.20's design spike on how bands share tiles. Settle and expand can be player-started; abandoning land arises from situations (environment, raids by non-settled bands). Move costs by settledness are tuned here. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 3k, 3v, 4h, 4j). From the 4SD.4 pilot: custom-level absence (a band without a given custom) shares this gated mechanism. From 6SL.3: settledness as a pull on custom, read from band history, is defined here. From 6SL.6: the food buffer's cap depends on lifestyle, since a granary implies a settled band; 6SL.6 stands in a counter of steps spent on the current seat (a move resets it), so replace that counter with the real settledness custom here and revisit the cap curve.
 - [ ] **4SD.12**: Writing as a gated custom in grades, from tallies to full record _(blocked: depends on 6SL.5, 4SD.11)_
   - Note: A settled band reaches it sooner. Each grade fixes more of what the band knows into the record; early writing does not mean a full record. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2n, 3j).
-- [ ] **4SD.13**: Dated knowledge between every pair of bands, with recognition by graded resemblance _(depends on 6SL.1)_
+- [x] **4SD.13**: Dated knowledge between every pair of bands, with recognition by graded resemblance
   - Note: What each band knows of every other and when it learnt it. A close match to a dated record is taken for the same people, a partial match for kin, a poor match for strangers; a better match across all records corrects an earlier identification. Provenance must be robust enough for the scholars to spot paradoxes and the truth toggle to explain them. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2k, 2s, 2v, 2w). Built name first, customs second (decided 2026-11-28): a people giving a known name is that people whatever its customs, and resemblance grades only an unknown name. A split seen while in contact with the parent is known (the daughter is kin of the parent); a daughter of an unseen split met later can be taken for its parent's people under a new name, until the parent is heard by its own name again and the daughter is re-filed as its kin. Name drift (4SD.22) widens mistaken identity to bands renamed out of sight.
 - [ ] **4SD.14**: Tag material traces value by value across the corpus, without presuming the corpus's customs are valid categories: a custom such as the sacred drink may describe nothing real, and the pass should say so rather than tag around it _(depends on 2DS.1)_
   - Note: Some values of a custom leave remains and others do not; the category level is too coarse. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 2l).
@@ -90,9 +90,9 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: The engine lives in ../the-tongue (src/lib/engine/): sound change runs on a lexicon of phone-id arrays (phonology.ts driftRule, applyRuleToWord), and phonology pulls in syllable, syntax, lexicon, rng and types, about 1,600 lines. the-tongue is a SvelteKit app, not a package. How it is shared was left open on 2026-11-28 and is decided here. Urheimat's genName makes plain syllable strings, so names need a phone-id form.
 - [ ] **4SD.22**: Band names drift by sound change: a band's self-name shifts over the steps, so a people met again after long apart may give a name the band no longer knows. Recognition then falls back to resemblance, and the 2s and 2w mistaken identities happen in play _(blocked: depends on 4SD.21, 4SD.13)_
   - Note: 4SD.13 recognises name first, customs second: a known name is that people whatever its customs; an unknown name is judged by resemblance (close: the known people renamed; partial: kin; poor: strangers). Correction (2w) fires when a record's old name is heard again. Until this task names never change, so mistaken identity arises only from splits no one saw. Hearing an old name again is the only correction built; others to design here or later: a third band's report, seeing a split happen, a storylet answer such as sending for their tale. Neighbours' names for each other (2DS.3 'Names and labels': self-name, neighbours' names) are not in scope. Decided on the 4SD.13 branch (feat/dated-knowledge-and-standing).
-- [ ] **4SD.23**: Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone _(blocked: depends on 4SD.13)_
+- [ ] **4SD.23**: Partial sightings: below contact 0.5 a band refreshes only some of another's customs (more the nearer it stands) and recognises it by name alone _(depends on 4SD.13)_
   - Note: 4SD.13 sees a band in full at contact 0.5 or above (SIGHT_CONTACT) and not at all below it, so a neighbour at 0.2 keeps its last full picture. This task gives the nearer half of that range a partial picture, which changes how recognition compares sightings. Decided on the 4SD.13 branch (docs/spikes/4SD.13-dated-knowledge-log.md).
-- [ ] **4SD.24**: Decide what the map, kin cards, peoples counter and trait rows show once the player's band is gone, so they agree with the chronicle _(blocked: depends on 4SD.13)_
+- [ ] **4SD.24**: Decide what the map, kin cards, peoples counter and trait rows show once the player's band is gone, so they agree with the chronicle _(depends on 4SD.13)_
   - Note: Deferred from the PR #15 review (src/lib/components/WorldMap.svelte:96). Since 4SD.13 those views read the player's band's records through knownPeoples, which freeze when it dies because sightAll skips dead bands, while seenByPlayer opens the chronicle to the whole world after death; during 'Let the ages pass' the log reports moves, splits and deaths the faded map never shows. On main both showed truth. Options: truth after death on every view (a branch in knownPeoples, needing a colour and id for a band with no record), belief after death in the chronicle too (drop the !p.alive branch of seenByPlayer) or keep both and record it in the 4SD.13 log.
 
 ---
@@ -154,16 +154,16 @@ Urheimat is playable but private and shallow in places, and the gameplay-loop sp
   - Note: Hidden custom categories are invisible until active. Display itself belongs to 2DS.2. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 5d).
 - [ ] **6SL.16**: Family opinion as a storylet trigger _(depends on 6SL.12)_
 
-- [ ] **6SL.17**: Cross-band relationships: warfare (internal versus external) as band state, raids and feuds between bands, and killings between bands _(blocked: depends on 6SL.1, 4SD.16, 6SL.20)_
+- [ ] **6SL.17**: Cross-band relationships: warfare (internal versus external) as band state, raids and feuds between bands, and killings between bands _(depends on 6SL.1, 4SD.16, 6SL.20)_
   - Note: From 6SL.6: feuds, raids and killings between bands move standing (6SL.20) and numbers.
 
 - [ ] **6SL.18**: Storylet corpus, second batch: storylets that answer layer 1 pressures, and reform bite-back (a reform provoking its own situation next step) _(blocked: depends on 6SL.3, 6SL.4, 6SL.12)_
   - Note: The family is voiceless at first. Decided in the 2DS.1 spike (docs/spikes/2DS.1-gameplay-loop.md, decisions 5g).
-- [ ] **6SL.19**: Death ladders: famine, attrition, starved and shunned, and small and shunned, each a ladder of situations ending in the band's end _(blocked: depends on 6SL.6, 6SL.20)_
+- [ ] **6SL.19**: Death ladders: famine, attrition, starved and shunned, and small and shunned, each a ladder of situations ending in the band's end _(depends on 6SL.6, 6SL.20)_
   - Note: Four routes written as data on 6SL.6's ladder engine: famine (adequacy below need once the buffer is spent), attrition (numbers below what keeps a band going), starved and shunned (food with standing) and small and shunned (numbers with standing). Every answer carries pros and cons; refusing while the strands stay low climbs the tiers, the top tier ends the band, and live pulls combine into one situation. Deletes 6SL.6's interim death rule and emits structured events for the notebook. Sudden deaths (raid, plague, massacre) are a later task. Small and shunned ends in extinction until 4SD.9 gives it absorption. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
-- [ ] **6SL.20**: Standing: each band's regard for another, derived from its dated knowledge and moved by storylet answers, relative size, parentage and shared customs _(depends on 6SL.6)_
+- [x] **6SL.20**: Standing: each band's regard for another, derived from its dated knowledge and moved by storylet answers, relative size, parentage and shared customs
   - Note: Derived on read as each other band's regard from its dated knowledge (2k, 2s), with only the deeds of storylet answers stored on its records; the aggregate that prestige needs is derived on read. A storylet answer that moves standing always names the bands concerned, and naming none is an error. Size reads the headcount tiers from 6SL.6, parentage the band tree and shared customs bandSimilarity (src/lib/sim/similarity.ts). The leaders' reputation within a band is not standing and is a later strand. 4SD.5 reads this task; 6SL.17's feuds, raids and killings move it. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
-- [ ] **6SL.21**: Surplus storylets: a surplus building, drawing on the buffer, the buffer nearly spent and the cap reached, with rationing acting on health and morale _(blocked: depends on 6SL.6, 6SL.20)_
+- [ ] **6SL.21**: Surplus storylets: a surplus building, drawing on the buffer, the buffer nearly spent and the cap reached, with rationing acting on health and morale _(depends on 6SL.6, 6SL.20)_
   - Note: Storylets reading 6SL.6's buffer against its cap and against numbers. Rationing costs health and saves stores; a feast lifts morale and spends them. Gift and beg answers act on a named neighbour in contact (the band's buffer, standing and the neighbour's own buffer) as stand-ins until 4SD.9 gives real trade. Loss of the buffer (stores rot, raids, a sick herd) is a sudden event for a later task. Decided in the 6SL.6 log (docs/spikes/6SL.6-condition-strands-log.md).
 - [ ] **6SL.22**: Chronicle in natural prose: a custom change reads as what the people now do ("Our people now lay the dead to rest in a boat"), never as "custom (part) changes: X becomes Y" _(blocked: depends on 6SL.14)_
   - Note: The lines come from pressures.ts ("Among the X, custom (part) changes: before becomes after, cause"). Treatment of the dead has three stages that share part names, so today's lines repeat word for word ("vessel" three times in one year): the prose names the stage or folds the stages into one sentence. Two voices: the player's band as "our people", another band as "the Nake now...", told only when seen (seenByPlayer, 4SD.13). Waits on 6SL.14, which sets the game's voice. 4SD.10 waits on this so new values are written with their phrasing.
@@ -212,7 +212,7 @@ graph LR
 		4SD.21["4SD.21: Bring the-tongue's sound-change engine…"]
 		5RC.5["5RC.5: Notebook shell: two books (the scholars'…"]
 		6SL.1["6SL.1: World step and leaders: a fixed 25-year…"]
-		4SD.13["4SD.13: Dated knowledge between every pair of… ▸"]
+		4SD.13["4SD.13: Dated knowledge between every pair of b…"]
 		4SD.22["4SD.22: Band names drift by sound change: a ban…"]
 		4SD.23["4SD.23: Partial sightings: below contact 0.5 a…"]
 		4SD.24["4SD.24: Decide what the map, kin cards, peoples…"]
@@ -261,7 +261,7 @@ graph LR
 		6SL.17["6SL.17: Cross-band relationships: warfare (inte…"]
 		6SL.18["6SL.18: Storylet corpus, second batch: storylet…"]
 		6SL.19["6SL.19: Death ladders: famine, attrition, starv…"]
-		6SL.20["6SL.20: Standing: each band's regard for anot… ▸"]
+		6SL.20["6SL.20: Standing: each band's regard for anothe…"]
 		6SL.21["6SL.21: Surplus storylets: a surplus building,…"]
 	end
 	subgraph tier1["Secondary · deferred"]
@@ -416,11 +416,10 @@ graph LR
 	6SL.20 --> 6SL.21
 	6SL.21 --> M6
 	7SC.1 --> M7
-	class 3PL.3,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.4,6SL.8,6SL.9 todo
-	class 4SD.13,6SL.20 inProgress
-	class 2DS.2,3PL.4,4SD.10,4SD.11,4SD.12,4SD.20,4SD.22,4SD.23,4SD.24,4SD.5,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.17,6SL.18,6SL.19,6SL.21,6SL.22,6SL.7 blocked
+	class 3PL.3,4SD.14,4SD.17,4SD.18,4SD.19,4SD.21,4SD.23,4SD.24,4SD.5,4SD.6,5RC.5,6SL.11,6SL.14,6SL.16,6SL.17,6SL.19,6SL.21,6SL.4,6SL.8,6SL.9 todo
+	class 2DS.2,3PL.4,4SD.10,4SD.11,4SD.12,4SD.20,4SD.22,4SD.7,4SD.8,4SD.9,5RC.1,5RC.2,5RC.3,5RC.4,5RC.6,5RC.7,5RC.8,6SL.10,6SL.13,6SL.15,6SL.18,6SL.22,6SL.7 blocked
 	class 7SC.1 deferred
-	class 1FN.1,1FN.2,2DS.1,2DS.3,3PL.1,3PL.2,3PL.5,4SD.15,4SD.16,4SD.2,4SD.4,6SL.1,6SL.12,6SL.2,6SL.3,6SL.5,6SL.6 done
+	class 1FN.1,1FN.2,2DS.1,2DS.3,3PL.1,3PL.2,3PL.5,4SD.13,4SD.15,4SD.16,4SD.2,4SD.4,6SL.1,6SL.12,6SL.2,6SL.20,6SL.3,6SL.5,6SL.6 done
 	class tier0 tierUnderway
 	class tier1 tierDeferred
 ```
